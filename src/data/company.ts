@@ -47,10 +47,9 @@ export const COMPANY_INFO = {
   mission:
     'To develop practical, robust energy-saving innovations designed specifically for African conditions, empowering households and enterprises to achieve energy reliability and lower costs.',
   headquarters: {
-    address: 'Plot 14 Envac Energy Complex, Industrial Innovation Way, Tech District',
-    phone: '+1 (800) 555-ENVAC / +234 (0) 800 368 2235',
-    email: 'info@envacenergy.com',
-    supportEmail: 'engineering@envacenergy.com',
+    address: '1 Mife Street, Eliada Estate, Port Harcourt, Rivers State, Nigeria',
+    phone: '+234 911 277 7333',
+    email: 'info@enchillnigeria.org',
     hours: 'Monday - Friday: 9:00 AM - 5:00 PM'
   }
 };
