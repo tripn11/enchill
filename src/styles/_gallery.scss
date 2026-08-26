@@ -1,0 +1,446 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* =========================================================
+   GALLERY PAGE & LIGHTBOX STYLES (_gallery.scss)
+========================================================= */
+
+.gallery-page-wrapper {
+  width: 100%;
+  background-color: #f8fafc;
+  min-height: 100vh;
+  padding-bottom: 5rem;
+}
+
+.gallery-page-container {
+  @include container;
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+
+  @media (min-width: 768px) {
+    padding-top: 3rem;
+    gap: 3rem;
+  }
+}
+
+/* Gallery Header (Unboxed, open layout) */
+.gallery-header-section {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+
+  .gallery-header-content {
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    .gallery-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(14, 165, 233, 0.1);
+      color: $sky-600;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.35rem 0.85rem;
+      border-radius: $radius-full;
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      align-self: flex-start;
+    }
+
+    .gallery-main-title {
+      font-family: $font-display;
+      font-size: 2.25rem;
+      font-weight: 900;
+      color: $slate-900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+
+      @media (min-width: 768px) {
+        font-size: 3rem;
+      }
+    }
+
+    .gallery-subtext {
+      font-size: 1.05rem;
+      color: $slate-600;
+      line-height: 1.65;
+    }
+  }
+}
+
+/* Filter Controls Bar */
+.gallery-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+
+  .gallery-filter-btn {
+    @include button-reset;
+    padding: 0.55rem 1.15rem;
+    border-radius: $radius-full;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    transition: $transition-fast;
+    white-space: nowrap;
+    border: 1px solid transparent;
+
+    &.active {
+      background: $sky-600;
+      color: $white;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+
+    &.inactive {
+      background: $white;
+      color: $slate-600;
+      border-color: $slate-200;
+
+      &:hover {
+        background: $slate-100;
+        color: $slate-900;
+      }
+    }
+  }
+}
+
+/* Bento Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 240px;
+  }
+}
+
+.gallery-card-item {
+  position: relative;
+  border-radius: $radius-2xl;
+  overflow: hidden;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: $shadow-sm;
+  cursor: pointer;
+  background: $slate-900;
+  min-height: 240px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &:hover img {
+    transform: scale(1.06);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.1) 0%, rgba(15, 23, 42, 0.4) 40%, rgba(15, 23, 42, 0.9) 100%);
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover .gallery-overlay {
+    opacity: 0.96;
+  }
+
+  .gallery-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    color: $white;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    .gallery-product-tag {
+      font-size: 0.6875rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: $sky-400;
+    }
+
+    .gallery-item-title {
+      font-family: $font-display;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: $white;
+      line-height: 1.3;
+    }
+
+    .gallery-meta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.35rem;
+      font-size: 0.75rem;
+      font-family: $font-mono;
+      color: $slate-300;
+    }
+  }
+}
+
+/* Aspect classes for bento layout */
+.aspect-big {
+  @media (min-width: 768px) {
+    grid-column: span 2;
+    grid-row: span 2;
+    height: 496px;
+  }
+}
+
+.aspect-tall {
+  @media (min-width: 768px) {
+    grid-column: span 1;
+    grid-row: span 2;
+    height: 496px;
+  }
+}
+
+.aspect-wide {
+  @media (min-width: 768px) {
+    grid-column: span 2;
+    grid-row: span 1;
+    height: 240px;
+  }
+}
+
+.aspect-standard {
+  @media (min-width: 768px) {
+    grid-column: span 1;
+    grid-row: span 1;
+    height: 240px;
+  }
+}
+
+/* =========================================================
+   LIGHTBOX MODAL STYLES
+========================================================= */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(2, 6, 23, 0.96);
+  backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  box-sizing: border-box;
+
+  @media (min-width: 768px) {
+    padding: 1rem 1.75rem;
+  }
+}
+
+.lightbox-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid $slate-800;
+  z-index: 20;
+
+  .lightbox-badge {
+    background: rgba(14, 165, 233, 0.2);
+    color: $sky-400;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    font-family: $font-mono;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    border-radius: $radius-full;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .lightbox-counter {
+    color: $slate-400;
+    font-size: 0.75rem;
+    font-family: $font-mono;
+    margin-left: 0.75rem;
+  }
+
+  .lightbox-close-btn {
+    @include button-reset;
+    padding: 0.5rem;
+    border-radius: $radius-full;
+    background: rgba(30, 41, 59, 0.8);
+    color: $slate-300;
+    transition: $transition-fast;
+    cursor: pointer;
+
+    &:hover {
+      background: $slate-700;
+      color: $white;
+    }
+  }
+}
+
+.lightbox-content-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0; // Essential for nested flex shrinking
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem 0;
+  overflow: hidden;
+
+  .lightbox-nav-btn {
+    @include button-reset;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    padding: 0.75rem;
+    border-radius: $radius-full;
+    background: rgba(15, 23, 42, 0.85);
+    color: $slate-200;
+    border: 1px solid $slate-700;
+    box-shadow: $shadow-xl;
+    transition: $transition-fast;
+    cursor: pointer;
+
+    &:hover {
+      background: $sky-600;
+      color: $white;
+      border-color: $sky-500;
+    }
+
+    &.btn-prev {
+      left: 0.5rem;
+      @media (min-width: 768px) { left: 1.5rem; }
+    }
+
+    &.btn-next {
+      right: 0.5rem;
+      @media (min-width: 768px) { right: 1.5rem; }
+    }
+  }
+
+  .lightbox-showcase-card {
+    max-width: 950px;
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: $slate-950;
+    border-radius: $radius-2xl;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: $shadow-2xl;
+    overflow: hidden;
+    z-index: 10;
+
+    .lightbox-img-frame {
+      flex: 1;
+      min-height: 0; // Crucial so image frame shrinks to fit available stage height
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem;
+      overflow: hidden;
+
+      img {
+        max-height: 100%;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+    }
+
+    .lightbox-caption-bar {
+      flex-shrink: 0;
+      padding: 0.75rem 1.25rem;
+      background: rgba(15, 23, 42, 0.98);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 15;
+
+      .lightbox-caption-text {
+        font-size: 0.9375rem;
+        color: $slate-200;
+        line-height: 1.4;
+        margin: 0;
+        max-width: 100%;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+.lightbox-thumb-strip {
+  flex-shrink: 0;
+  z-index: 20;
+  padding-top: 0.5rem;
+  border-top: 1px solid $slate-800;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  overflow-x: auto;
+
+  .thumb-track {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-width: max-content;
+    padding-bottom: 0.25rem;
+
+    .thumb-btn {
+      @include button-reset;
+      width: 48px;
+      height: 48px;
+      border-radius: $radius-md;
+      overflow: hidden;
+      border: 2px solid $slate-800;
+      opacity: 0.5;
+      transition: $transition-fast;
+      cursor: pointer;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      &.active {
+        border-color: $sky-500;
+        opacity: 1;
+        transform: scale(1.08);
+      }
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+}

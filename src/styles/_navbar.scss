@@ -1,0 +1,287 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* Main Navigation Bar Header */
+.header-nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.98);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: $shadow-sm;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-container {
+  @include container;
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 96px;
+}
+
+.nav-logo-btn {
+  @include button-reset;
+  display: flex;
+  align-items: center;
+
+  .brand-logo-image {
+    width: 88px;
+    height: 88px;
+  }
+}
+
+.nav-desktop-menu {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-left: auto;
+  margin-right: 3.5rem;
+
+  @media (min-width: 992px) {
+    display: flex;
+  }
+
+  @media (max-width: 1200px) {
+    margin-right: 1.75rem;
+    gap: 1.5rem;
+  }
+}
+
+.nav-item-btn {
+  @include button-reset;
+  position: relative;
+  padding: 0.5rem 0;
+  color: $slate-700;
+  transition: $transition-fast;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+
+  &:hover {
+    color: $sky-600;
+  }
+
+  &.active {
+    color: $sky-600;
+    font-weight: 700;
+  }
+
+  .nav-active-indicator {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: $sky-600;
+    border-radius: $radius-full;
+  }
+}
+
+/* Desktop Dropdown Menu Positioning & Containment */
+.dropdown-wrapper {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 260px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 2rem));
+  background-color: $white;
+  border-radius: $radius-xl;
+  box-shadow: 0 20px 35px -8px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(226, 232, 240, 0.95);
+  border: 1px solid $slate-200;
+  padding: 0.5rem;
+  z-index: 100;
+  overflow: hidden;
+
+  /* Right-align specifically for right-side dropdowns (like Gallery) so they never overflow off-screen */
+  &.dropdown-menu-right {
+    left: auto;
+    right: 0;
+  }
+
+  .dropdown-option {
+    @include button-reset;
+    width: 100%;
+    text-align: left;
+    padding: 0.625rem 0.875rem;
+    border-radius: $radius-md;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $slate-700;
+    transition: $transition-fast;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &:hover {
+      background-color: $sky-50;
+      color: $sky-600;
+    }
+
+    &.selected {
+      background-color: $sky-50;
+      color: $sky-600;
+      font-weight: 700;
+    }
+  }
+}
+
+/* Mobile & Tablet Toggle Hamburger Button in the exact same top bar */
+.mobile-toggle-btn {
+  @include button-reset;
+  padding: 0.625rem;
+  border-radius: $radius-md;
+  background-color: $slate-100;
+  color: $slate-700;
+  transition: $transition-fast;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background-color: $slate-200;
+    color: $sky-600;
+  }
+
+  @media (min-width: 992px) {
+    display: none;
+  }
+}
+
+/* MOBILE & TABLET DRAWER - Seamless dropdown directly below the header */
+.mobile-dropdown-drawer {
+  position: fixed;
+  top: 96px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: calc(100vh - 96px);
+  height: calc(100dvh - 96px);
+  background-color: $white;
+  z-index: 99;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border-top: 1px solid $slate-200;
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 992px) {
+    display: none;
+  }
+}
+
+.mobile-drawer-content {
+  flex: 1;
+  padding: 1.25rem 1.25rem 2.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.mobile-nav-item {
+  @include button-reset;
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.125rem;
+  border-radius: $radius-xl;
+  background-color: $slate-50;
+  border: 1px solid $slate-200;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $slate-800;
+  transition: $transition-fast;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &:hover, &.active {
+    background-color: $sky-50;
+    border-color: $sky-200;
+    color: $sky-700;
+  }
+}
+
+/* Accordion Group Container */
+.mobile-accordion-group {
+  border-radius: $radius-xl;
+  border: 1px solid $slate-200;
+  background-color: $slate-50;
+  overflow: hidden;
+  transition: $transition-fast;
+}
+
+.mobile-accordion-toggle {
+  @include button-reset;
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.125rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $slate-800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  &:hover {
+    background-color: $slate-100;
+    color: $sky-700;
+  }
+
+  &.active-parent {
+    color: $sky-700;
+  }
+}
+
+.mobile-accordion-children {
+  padding: 0.375rem 0.75rem 0.875rem 0.75rem;
+  border-top: 1px solid $slate-200;
+  background-color: $white;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.mobile-child-link {
+  @include button-reset;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 0.875rem;
+  border-radius: $radius-lg;
+  font-size: 0.875rem;
+  color: $slate-700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: $transition-fast;
+
+  &:hover {
+    background-color: $sky-50;
+    color: $sky-600;
+  }
+
+  &.active {
+    background-color: $sky-50;
+    color: $sky-700;
+    font-weight: 700;
+  }
+}

@@ -1,0 +1,226 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.home-wrapper {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.hero-section {
+  position: relative;
+  min-height: calc(100vh - 160px);
+  min-height: 82vh;
+  background: linear-gradient(180deg, #edf7fe 0%, #f4faff 35%, #ffffff 100%);
+  color: $slate-900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(224, 242, 254, 0.9);
+  width: 100%;
+}
+
+.hero-snow-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.hero-overlay-radial {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 38%, rgba(186, 230, 253, 0.38) 0%, rgba(240, 249, 255, 0.5) 45%, rgba(255, 255, 255, 0.95) 85%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-overlay-frost {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(1.5px 1.5px at 20px 30px, rgba(14, 165, 233, 0.15), transparent),
+    radial-gradient(1.5px 1.5px at 70px 90px, rgba(56, 189, 248, 0.12), transparent),
+    radial-gradient(2px 2px at 120px 50px, rgba(2, 132, 199, 0.08), transparent);
+  background-size: 150px 150px;
+  opacity: 0.6;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Ambient Floating Winter Frost Orbs */
+.hero-frost-orb {
+  position: absolute;
+  border-radius: $radius-full;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.55;
+}
+
+.hero-frost-orb-1 {
+  width: 480px;
+  height: 480px;
+  top: -80px;
+  left: 10%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.35) 0%, rgba(224, 242, 254, 0) 70%);
+}
+
+.hero-frost-orb-2 {
+  width: 520px;
+  height: 520px;
+  top: 120px;
+  right: 5%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(240, 249, 255, 0) 70%);
+}
+
+.hero-container {
+  @include container;
+  padding-top: 6rem;
+  padding-bottom: 6.5rem;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+  width: 100%;
+}
+
+.hero-headline {
+  font-family: $font-display;
+  font-size: 2.75rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: $slate-900;
+  max-width: 920px;
+  text-wrap: balance;
+
+  @media (min-width: 640px) {
+    font-size: 3.95rem;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 4.75rem;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, $sky-700 0%, $sky-500 45%, #0891b2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+  }
+}
+
+.hero-subtext {
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1.7;
+  color: $slate-600;
+  max-width: 720px;
+  text-wrap: balance;
+
+  @media (min-width: 640px) {
+    font-size: 1.325rem;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-top: 0.5rem;
+}
+
+.btn-primary {
+  @include button-reset;
+  background: linear-gradient(135deg, $sky-600 0%, $sky-700 100%);
+  color: $white;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 1.15rem 2.5rem;
+  border-radius: $radius-xl;
+  box-shadow: 0 10px 25px -4px rgba(2, 132, 199, 0.4), 0 4px 6px -2px rgba(2, 132, 199, 0.2);
+  transition: $transition-base;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+
+  &:hover {
+    background: linear-gradient(135deg, $sky-500 0%, $sky-600 100%);
+    box-shadow: 0 16px 32px -4px rgba(2, 132, 199, 0.5), 0 6px 12px -2px rgba(2, 132, 199, 0.3);
+
+    .btn-icon-arrow {
+      transform: translateX(4px);
+    }
+  }
+
+  .btn-icon-arrow {
+    transition: transform 0.2s ease;
+  }
+}
+
+.btn-secondary {
+  @include button-reset;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: $slate-800;
+  border: 1px solid $slate-300;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 1.15rem 2.5rem;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-md;
+  transition: $transition-base;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+
+  &:hover {
+    background-color: $white;
+    color: $sky-700;
+    border-color: $sky-400;
+    box-shadow: 0 12px 24px -4px rgba(15, 23, 42, 0.08);
+
+    .btn-icon-msg {
+      color: $sky-600;
+      transform: scale(1.1);
+    }
+  }
+
+  .btn-icon-msg {
+    color: $sky-600;
+    transition: $transition-fast;
+  }
+}
+
+/* Snow Canvas Container */
+.snow-canvas-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.snow-canvas-element {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}

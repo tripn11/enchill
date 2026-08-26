@@ -1,0 +1,72 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.loading-screen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 99999;
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(at 50% 50%, rgba(224, 242, 254, 0.6) 0%, rgba(248, 250, 252, 0.95) 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  overflow: hidden;
+}
+
+.loading-center-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.loading-ambient-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.22) 0%, rgba(245, 158, 11, 0.15) 50%, rgba(239, 68, 68, 0.1) 75%, transparent 100%);
+  filter: blur(48px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.loading-brand-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transform: translateZ(0);
+}
+
+.loading-track-bar {
+  width: 180px;
+  height: 4px;
+  background-color: rgba(226, 232, 240, 0.9);
+  border-radius: 9999px;
+  margin-top: 1.75rem;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.loading-indicator-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 30%, #f59e0b 70%, #ef4444 100%);
+  border-radius: 9999px;
+}
