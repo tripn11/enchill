@@ -1,83 +1,6 @@
 import { Product } from '../types';
 
 export const PRODUCTS: Product[] = [
-  // {
-  //   id: 'nature-breeze',
-  //   name: 'Nature Breeze',
-  //   shortName: 'Nature Breeze',
-  //   tagline: 'Ultra-Low Power Evaporative & Natural Climate Cooling System',
-  //   category: 'Climate & Cooling',
-  //   summary: 'A revolutionary zero-compressor ambient air cooling and ventilation system that delivers crisp, fresh, and cooled air using up to 90% less electricity than standard AC units.',
-  //   fullDescription: 'Nature Breeze leverages biomimetic evaporative cooling dynamics and cross-flow airflow channels to deliver powerful, fresh-air climate comfort across residential and commercial spaces. Operating without power-hungry chemical compressors or hazardous refrigerants, Nature Breeze operates effortlessly on low-capacity solar systems, inverters, and battery banks.',
-  //   keyHighlights: [
-  //     '90% Less Electricity Than Traditional Air Conditioners',
-  //     '100% Fresh Air Exchange (Zero Stale Air Recirculation)',
-  //     'Runs Easily on Low-Wattage Solar & Inverter Systems',
-  //     'Integrated Dust, Pollen & Allergen Filtration Matrix'
-  //   ],
-  //   schematicData: {
-  //     title: 'Nature Breeze Evaporative Air Cooling & Filtration Loop',
-  //     subtitle: 'Click any node on the blueprint to inspect component telemetry',
-  //     nodes: [
-  //       { id: '1', x: 18, y: 35, title: 'Ambient Air Intake & Pre-Filter', description: 'Dual-stage HEPA and mesh pre-filter capturing dust, pollen, and airborne particles.', metric: 'Air Quality: PM2.5 Filtered' },
-  //       { id: '2', x: 45, y: 25, title: 'Biomimetic Evaporative Matrix', description: 'High-efficiency cellulose honeycomb pad providing maximum sensible heat reduction.', metric: 'Temp Drop: -8°C to -12°C' },
-  //       { id: '3', x: 75, y: 40, title: 'Whisper-Quiet Brushless EC Blower', description: 'Ultra-efficient DC variable speed motor delivering high cubic airflow at low watts.', metric: 'Power Draw: 85W' },
-  //       { id: '4', x: 50, y: 70, title: 'Directional Fresh Air Diffuser', description: 'Motorized oscillating louver matrix delivering fresh cooled air into living zones.', metric: 'Flow Rate: 3,200 m³/h' }
-  //     ],
-  //     energyFlowText: 'Warm Ambient Intake → Particulate Pre-Filter → Biomimetic Moisture Exchange → Quiet EC Blower → Fresh Cooled Output'
-  //   },
-  //   specs: [
-  //     { label: 'Power Consumption', value: '65W – 220W Peak' },
-  //     { label: 'Cooling Capacity', value: 'Equivalent to 12,000 – 36,000 BTU' },
-  //     { label: 'Air Delivery Rate', value: '1,500 – 6,500 m³/hr' },
-  //     { label: 'Water Consumption', value: '1.5 – 3.5 L/hr' },
-  //     { label: 'Noise Rating', value: '< 38 dB Whisper-Quiet' }
-  //   ],
-  //   variations: [
-  //     {
-  //       name: 'Nature Breeze Home 12K',
-  //       capacity: '12,000 BTU Equivalent / Single Room',
-  //       idealFor: 'Bedrooms, apartments & single room cooling',
-  //       efficiency: '65W Peak Power Draw',
-  //       keyFeatures: ['Compact footprint', 'Integrated dust filter', 'Quiet night mode']
-  //     },
-  //     {
-  //       name: 'Nature Breeze Executive 24K',
-  //       capacity: '24,000 BTU Equivalent / Living Areas',
-  //       idealFor: 'Open-plan living rooms, offices & restaurant dining areas',
-  //       efficiency: '140W Peak Power Draw',
-  //       keyFeatures: ['Dual evaporative pads', 'Remote app control', 'Auto-water refill sensor']
-  //     },
-  //     {
-  //       name: 'Nature Breeze Commercial 36K+',
-  //       capacity: '36,000+ BTU Modular Industrial Unit',
-  //       idealFor: 'Hospitals, schools, event halls, churches & warehouses',
-  //       efficiency: '220W Peak Power Draw',
-  //       keyFeatures: ['High-volume ducted airflow', 'Heavy-duty weather casing', 'Building management system interface']
-  //     }
-  //   ],
-  //   targetAudience: {
-  //     who: [
-  //       'Homeowners and apartments seeking dramatic cooling power cuts',
-  //       'Safari lodges, eco-resorts & hotels in hot tropical climates',
-  //       'Schools, churches, halls & medical clinics needing fresh air',
-  //       'Off-grid solar homes with limited inverter or battery storage'
-  //     ],
-  //     why: [
-  //       'Consumes up to 90% less electricity than standard compressor air conditioning',
-  //       'Operates continuously on small solar setups without tripping inverters',
-  //       'Delivers 100% fresh, filtered outdoor air rather than recycling dry stale indoor air'
-  //     ],
-  //     painPointsSolved: [
-  //       'High electricity bills caused by heavy air conditioning compressors',
-  //       'Inverters tripping and batteries running flat during hot summer afternoons',
-  //       'Stale indoor air, dry skin, and throat irritation from conventional AC units'
-  //     ]
-  //   },
-  //   heroImage: 'https://images.unsplash.com/photo-1585338107529-13afc5f02586?auto=format&fit=crop&w=1200&q=80',
-  //   illustrationImage: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80'
-  // },
-
   {
   id: 'nature-breeze',
   name: 'Nature Breeze',
@@ -99,7 +22,6 @@ export const PRODUCTS: Product[] = [
     'Ideal for Nighttime and Rainy-Day Cooling',
     'Compatible with Solar, Inverter & Battery Systems'
   ],
-
   schematicData: {
     title: 'Nature Breeze Fresh-Air Cooling & Filtration Flow',
     energyFlowText:
@@ -209,82 +131,122 @@ export const PRODUCTS: Product[] = [
   illustrationImage:
     'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80'
 },
+
   {
-    id: 'water-heater',
-    name: 'Water Heater',
-    shortName: 'Water Heater',
-    tagline: 'Zero-Carbon High Efficiency Solar Thermal Water Heating',
-    category: 'Thermal Innovations',
-    summary: 'An advanced eco-friendly solar thermal water heating system engineered for extreme climate resilience and instant high-temperature water supply without heavy grid reliance.',
-    fullDescription: 'The Envac Water Heater utilizes Envac’s proprietary thermal absorption coils and dual-chamber heat exchangers to capture ambient solar heat and store thermal energy efficiently. Even in cold winter conditions, it uses micro-vacuum insulation technology to retain water temperatures above 65°C, reducing electric heating bills by up to 82%.',
-    keyHighlights: [
-      'Dual-Chamber Micro-Vacuum Heat Retention',
-      'Anti-Freezing Thermal Glycol Secondary Loop',
-      'Instantaneous High Flow Rate Heat Exchanger',
-      '82% Average Grid Energy Cost Reduction'
-    ],
-    schematicData: {
-      title: 'Water Heater Thermal Absorption & Circulation Loop',
-      subtitle: 'Click any node on the blueprint to inspect component telemetry',
-      nodes: [
-        { id: '1', x: 18, y: 35, title: 'Solar Thermal Collector Array', description: 'High-transmittance toughened glass vacuum tubes capturing solar radiation.', metric: 'Absorptivity: 96%' },
-        { id: '2', x: 45, y: 25, title: 'Primary Glycol Heat Exchanger', description: 'Closed-loop non-toxic fluid transfer core preventing winter freezing.', metric: 'Fluid Temp: 85°C' },
-        { id: '3', x: 75, y: 40, title: 'Dual-Chamber Thermal Storage Vessel', description: 'Double-walled polyurethane insulated tank preserving heat up to 72 hours.', metric: 'Heat Loss: <1.2°C/24h' },
-        { id: '4', x: 50, y: 70, title: 'Smart Mixing Valve & Pump Control', description: 'Automated digital valve regulating outlet water temperature safely.', metric: 'Target Temp: 55°C' }
-      ],
-      energyFlowText: 'Solar Heat Absorption → Closed-Loop Glycol Exchange → Insulated Storage → Thermostatic Delivery'
+  id: 'water-heater',
+  name: 'Water Heater',
+  shortName: 'Water Heater',
+  tagline: 'Smart Solar & Waste-Heat Water Heating',
+  category: 'Thermal Innovations',
+
+  summary:
+    'An energy-efficient water heating system that harnesses heat from the sun and recovers available waste heat from other devices to provide hot water while significantly reducing heating costs.',
+
+  fullDescription:
+    'The Envac Water Heater is designed to reduce the cost and energy required to heat water by making use of readily available heat sources. The system captures thermal energy from sunlight and can also recover waste heat generated by other equipment, putting energy that would otherwise be lost to productive use. This reduces dependence on conventional electric water heating and makes the system particularly suitable for homes, hotels, hospitals and other facilities with high hot-water demand. Available in different capacities, the system can be configured to meet the needs of both residential and commercial applications.',
+
+  keyHighlights: [
+    'Harnesses Free Heat from the Sun',
+    'Recovers Waste Heat from Other Equipment',
+    'Reduces Water Heating Costs',
+    'Lower Dependence on Conventional Electric Heating',
+    'Available in 300L and 500L Capacities',
+    'Suitable for Residential & Commercial Applications'
+  ],
+
+  schematicData: {
+    title: 'Solar & Waste-Heat Water Heating System',
+
+    energyFlowText:
+      'Solar Heat + Recovered Waste Heat → Thermal Transfer → Hot Water Storage → Hot Water Delivery'
+  },
+
+  specs: [
+    {
+      label: 'Available Capacities',
+      value: '300L & 500L'
     },
-    specs: [
-      { label: 'Thermal Capacity', value: '150L - 1000L' },
-      { label: 'Operating Temp Range', value: '-25°C to 55°C' },
-      { label: 'Heating Efficiency', value: '94% COP Equivalent' },
-      { label: 'Tank Material', value: 'SUS316L Food-Grade Stainless Steel' },
-      { label: 'Backup System', value: 'Integrated Dual AC/DC Hybrid Booster' }
-    ],
-    variations: [
-      {
-        name: 'Water Heater Home 150L',
-        capacity: '150 Liters / 3-4 Person Household',
-        idealFor: 'Single-family residences and eco-villas',
-        efficiency: '80% Power Offset',
-        keyFeatures: ['Compact rooftop mount', 'Integrated smart app display', 'Anti-scald automated mixing']
-      },
-      {
-        name: 'Water Heater Executive 300L',
-        capacity: '300 Liters / 6-8 Person Household',
-        idealFor: 'Large homes, duplexes & bed & breakfast facilities',
-        efficiency: '86% Power Offset',
-        keyFeatures: ['Dual collector panels', 'Booster heat pump ready', 'Storm-resistant frame']
-      },
-      {
-        name: 'Water Heater Commercial 1000L+',
-        capacity: '1000L - 5000L Modular Array',
-        idealFor: 'Hotels, hospitals, hostels & food processors',
-        efficiency: '92% Power Offset',
-        keyFeatures: ['Multi-manifold coupling', 'PLC building management system integration', 'Redundant circulation pumps']
-      }
-    ],
-    targetAudience: {
-      who: [
-        'Residential homeowners seeking dramatic power bill cuts',
-        'Hotels, resorts, and guesthouses with high daily hot water demand',
-        'Healthcare facilities & hospitals requiring reliable warm water',
-        'Commercial laundries and sports complexes'
-      ],
-      why: [
-        'Massive savings on electric grid or diesel boiler water heating costs',
-        'Works seamlessly during power outages via solar thermal gravity feed',
-        'Extremely durable build designed to withstand severe winter freezes and harsh UV'
-      ],
-      painPointsSolved: [
-        'High monthly electricity bills from standard electric geysers',
-        'No hot water during winter load shedding or power cuts',
-        'Frequent boiler corrosion and element burnout in hard water areas'
+    {
+      label: 'Primary Heat Source',
+      value: 'Solar Thermal Energy'
+    },
+    {
+      label: 'Heat Recovery',
+      value: 'Waste Heat from Other Equipment'
+    },
+    {
+      label: 'Energy Benefit',
+      value: 'Reduced Water Heating Costs'
+    },
+    {
+      label: 'Application',
+      value: 'Residential & Commercial'
+    }
+  ],
+
+  variations: [
+    {
+      name: 'Water Heater 300L',
+      capacity: '300 Liters',
+      idealFor:
+        'Homes, guesthouses, small hotels, offices and other facilities with moderate hot-water demand',
+      efficiency:
+        'Designed to reduce conventional water heating energy costs',
+      keyFeatures: [
+        'Solar heat collection',
+        'Waste heat recovery',
+        'Thermal water storage',
+        'Suitable for residential and small commercial applications'
       ]
     },
-    heroImage: 'https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=1200&q=80',
-    illustrationImage: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80'
+
+    {
+      name: 'Water Heater 500L',
+      capacity: '500 Liters',
+      idealFor:
+        'Large homes, hotels, hospitals, restaurants and commercial facilities with higher hot-water demand',
+      efficiency:
+        'Designed for greater hot-water capacity and reduced heating costs',
+      keyFeatures: [
+        'Higher-capacity thermal storage',
+        'Solar heat collection',
+        'Waste heat recovery',
+        'Suitable for high hot-water demand applications'
+      ]
+    }
+  ],
+
+  targetAudience: {
+    who: [
+      'Homeowners looking to reduce the cost of heating water',
+      'Hotels, resorts and guesthouses with high daily hot-water demand',
+      'Hospitals and healthcare facilities requiring reliable hot water',
+      'Restaurants, laundries and other businesses with significant hot-water requirements',
+      'Commercial facilities looking to make better use of available waste heat'
+    ],
+
+    why: [
+      'Uses heat from the sun to reduce the energy required for water heating',
+      'Recovers useful waste heat from other equipment instead of allowing it to go unused',
+      'Reduces dependence on conventional electric water heaters',
+      'Helps lower ongoing water heating costs',
+      'Available in multiple capacities to match different hot-water requirements'
+    ],
+
+    painPointsSolved: [
+      'High electricity costs from conventional water heating',
+      'Large amounts of energy wasted as heat from operating equipment',
+      'High hot-water demand in hotels, hospitals and commercial facilities',
+      'Dependence on conventional electric water heaters for daily hot-water needs'
+    ]
   },
+
+  heroImage:
+    'https://images.unsplash.com/photo-1508873696983-2df515122519?auto=format&fit=crop&w=1200&q=80',
+
+  illustrationImage:
+    'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80'
+},
   {
     id: 'water-distiller',
     name: 'Envac Water Distiller',
@@ -301,13 +263,6 @@ export const PRODUCTS: Product[] = [
     ],
     schematicData: {
       title: 'Multi-Stage Thermal Distillation Process',
-      subtitle: 'Hover or click nodes to explore the solar evaporation & condensation cycle',
-      nodes: [
-        { id: '1', x: 15, y: 55, title: 'Raw Water Inflow & Pre-Heater', description: 'Incoming supply heat exchanger reclaims latent heat from outgoing distillate.', metric: 'Preheat: 45°C' },
-        { id: '2', x: 40, y: 30, title: 'Solar Thermal Boiler Chamber', description: 'Parabolic concentrator vaporizes raw water at controlled boiling points.', metric: 'Vapor Rate: 28L/hr' },
-        { id: '3', x: 70, y: 25, title: 'Condenser Coil Array', description: 'Medical-grade stainless coil converts vapor back into ultra-pure liquid.', metric: 'Purity: 0-2 PPM TDS' },
-        { id: '4', x: 82, y: 65, title: 'Purified Water Storage Vessel', description: 'Aseptic UV-sanitized stainless reservoir for safe long-term storage.', metric: 'Capacity: 500L' }
-      ],
       energyFlowText: 'Contaminated Inflow → Solar Pre-Heat → Vacuum Boiling → Pure Vapor Condensation → Aseptic Storage'
     },
     specs: [
@@ -368,7 +323,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Ultra-Low Energy Thermal Recirculating Clothes Drying System',
     category: 'Thermal Innovations',
     summary: 'A revolutionary closed-loop thermal heat exchange dryer that dries large laundry loads in cold or humid weather using a fraction of conventional electric power.',
-    fullDescription: 'Traditional tumble dryers consume up to 3,000W-5,000W of electricity per cycle. The Envac Cloths Dryer employs a proprietary closed-loop thermal condensation dehumidification technique coupled with Envac thermal collectors. It dries fabrics safely at low temperatures without shrinking clothes, using under 400W.',
+    fullDescription: 'Traditional tumble dryers consume up to 3,000W-5,000W of electricity per cycle. The Envac Cloths Dryer employs a proprietary closed-loop thermal condensation dehumidification technique coupled with Envac thermal collectors. It dries fabrics safely at low temperatures without shrinking clothes, using under 60W.',
     keyHighlights: [
       '88% Energy Savings Compared to Standard Dryers',
       'Fabric Protection Gentle Low-Temp Drying (45°C - 55°C)',
@@ -377,18 +332,11 @@ export const PRODUCTS: Product[] = [
     ],
     schematicData: {
       title: 'Closed-Loop Dehumidifying Heat Transfer Diagram',
-      subtitle: 'Click components to inspect moisture removal cycle telemetry',
-      nodes: [
-        { id: '1', x: 20, y: 40, title: 'Thermal Drying Chamber', description: 'Insulated convection cabinet where warm air absorbs moisture from garments.', metric: 'Chamber Air: 50°C' },
-        { id: '2', x: 50, y: 30, title: 'Heat Pump Condensation Core', description: 'Reclaims latent heat while extracting moisture into condensed liquid.', metric: 'Dehumid Rate: 4.2L/hr' },
-        { id: '3', x: 75, y: 60, title: 'Recirculating Blower & Dust Catch', description: 'HEPA lint filter and low-wattage brushless fan driving air loop.', metric: 'Power Draw: 380W' },
-        { id: '4', x: 40, y: 75, title: 'Condensate Water Collector', description: 'Stores distilled laundry runoff for secondary non-potable re-use.', metric: 'Yield: 3-5L / cycle' }
-      ],
       energyFlowText: 'Warm Dry Air Intake → Moisture Absorption → Cold Vapor Condensation → Heat Recovery → Recirculation'
     },
     specs: [
-      { label: 'Energy Consumption', value: '350W - 650W max' },
-      { label: 'Cycle Duration', value: '35 - 50 mins' },
+      { label: 'Energy Consumption', value: '60W - 150W max' },
+      { label: 'Cycle Duration', value: '50mins - 2hrs' },
       { label: 'Drying Tech', value: 'Closed-Loop Heat Pump Dehumidifier' },
       { label: 'Noise Rating', value: '< 48 dB Quiet Operation' },
       { label: 'Control Screen', value: 'Digital Touch Controller + Auto-Moisture Sensor' }
@@ -429,157 +377,337 @@ export const PRODUCTS: Product[] = [
     heroImage: 'https://images.unsplash.com/photo-1517677208171-0bc6725a3e60?auto=format&fit=crop&w=1200&q=80',
     illustrationImage: 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=1200&q=80'
   },
+  // {
+  //   id: 'envac-storex',
+  //   name: 'Envac Storex',
+  //   shortName: 'Envac Storex',
+  //   tagline: 'High-Density Modular Battery Energy Storage System (BESS)',
+  //   category: 'Energy Storage',
+  //   summary: 'Industrial-grade, ultra-safe LiFePO4 battery storage enclosure engineered for high power discharge, 15+ year operational life, and seamless solar/grid integration.',
+  //   fullDescription: 'Envac Storex is our modular scalable energy storage platform designed to withstand harsh environmental conditions. Featuring smart active thermal management, grade-A prismatic LiFePO4 cells, and multi-tier fire suppression, Storex powers homes, industrial plants, and agricultural facilities through blackouts with zero interruption.',
+  //   keyHighlights: [
+  //     '6,000+ Deep Cycles at 90% Depth of Discharge (DoD)',
+  //     'Integrated Liquid / HVAC Active Thermal Control',
+  //     'Modular Expansion from 10 kWh up to 2.5 MWh',
+  //     'Ultra-Fast < 5ms Microgrid Backup Transfer'
+  //   ],
+  //   schematicData: {
+  //     title: 'Storex BESS Internal Architecture & BMS Safety Net',
+  //     energyFlowText: 'Solar DC / Grid Inflow → BMS Cell Balancing → High-Density Stored Energy → Ultra-Fast AC Discharge'
+  //   },
+  //   specs: [
+  //     { label: 'Energy Storage Capacity', value: '10.2 kWh - 2.5 MWh' },
+  //     { label: 'Chemistry', value: 'Lithium Iron Phosphate (LiFePO4)' },
+  //     { label: 'Cycle Life', value: '> 6,000 Cycles @ 90% DoD' },
+  //     { label: 'Operating Temperature', value: '-20°C to 60°C with HVAC' },
+  //     { label: 'Communication Interface', value: 'CANbus, RS485, Modbus TCP, Wi-Fi / 4G' }
+  //   ],
+  //   variations: [
+  //     {
+  //       name: 'Storex Wall-Mount 10.2 kWh',
+  //       capacity: '10.2 kWh / 100Ah @ 51.2V',
+  //       idealFor: 'Residential homes & small offices',
+  //       efficiency: '98% Round-Trip',
+  //       keyFeatures: ['Slim wall design', 'Plug-and-play CANbus connection', '10 Year Warranty']
+  //     },
+  //     {
+  //       name: 'Storex Tower 30.7 kWh',
+  //       capacity: '30.7 kWh Modular Rack',
+  //       idealFor: 'Large estates, commercial shops & solar microgrids',
+  //       efficiency: '98% Round-Trip',
+  //       keyFeatures: ['Hot-swappable trays', 'Integrated DC circuit breakers', 'Real-time cloud monitoring']
+  //     },
+  //     {
+  //       name: 'Storex Containerized 500 kWh - 2.5 MWh',
+  //       capacity: '500 kWh - 2.5 MWh ISO Container',
+  //       idealFor: 'Factories, utility sub-stations, mining & solar farms',
+  //       efficiency: '97.5% System Level',
+  //       keyFeatures: ['Built-in HVAC & aerosol fire system', 'ALMS & MBBS integrated controller', 'Grid frequency stabilization']
+  //     }
+  //   ],
+  //   targetAudience: {
+  //     who: [
+  //       'Commercial businesses suffering financial loss from frequent grid outages',
+  //       'Off-grid estates and mini-grids seeking long-life storage',
+  //       'Industrial factories wanting peak-shaving to reduce electricity demand charges'
+  //     ],
+  //     why: [
+  //       'Eliminates noisy, expensive diesel generator operating costs',
+  //       'Safe LiFePO4 chemistry with zero thermal runaway hazard',
+  //       '15+ year lifespan backed by factory warranty and local support'
+  //     ],
+  //     painPointsSolved: [
+  //       'Daily grid load shedding interrupting business operations',
+  //       'High cost of running diesel generators ($0.45+/kWh vs $0.08/kWh solar+storage)',
+  //       'Premature battery death in cheap lead-acid or low-grade lithium batteries'
+  //     ]
+  //   },
+  //   heroImage: 'https://images.unsplash.com/photo-1558441719-678280814963?auto=format&fit=crop&w=1200&q=80',
+  //   illustrationImage: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80'
+  // },
+
   {
-    id: 'envac-storex',
-    name: 'Envac Storex',
-    shortName: 'Envac Storex',
-    tagline: 'High-Density Modular Battery Energy Storage System (BESS)',
-    category: 'Energy Storage',
-    summary: 'Industrial-grade, ultra-safe LiFePO4 battery storage enclosure engineered for high power discharge, 15+ year operational life, and seamless solar/grid integration.',
-    fullDescription: 'Envac Storex is our modular scalable energy storage platform designed to withstand harsh environmental conditions. Featuring smart active thermal management, grade-A prismatic LiFePO4 cells, and multi-tier fire suppression, Storex powers homes, industrial plants, and agricultural facilities through blackouts with zero interruption.',
-    keyHighlights: [
-      '6,000+ Deep Cycles at 90% Depth of Discharge (DoD)',
-      'Integrated Liquid / HVAC Active Thermal Control',
-      'Modular Expansion from 10 kWh up to 2.5 MWh',
-      'Ultra-Fast < 5ms Microgrid Backup Transfer'
-    ],
-    schematicData: {
-      title: 'Storex BESS Internal Architecture & BMS Safety Net',
-      subtitle: 'Click nodes to inspect voltage, temperature & battery balance telemetry',
-      nodes: [
-        { id: '1', x: 22, y: 30, title: 'Prismatic LiFePO4 Module Stack', description: 'Tier-1 high capacity cells arranged in isolated fire-safe trays.', metric: 'Nominal Volts: 51.2V / tray' },
-        { id: '2', x: 48, y: 25, title: 'Master Smart BMS & Active Balancer', description: 'Monitors millivolt cell balance, state of charge (SoC), and state of health (SoH).', metric: 'Balancing: 5A Active' },
-        { id: '3', x: 78, y: 45, title: 'Bi-Directional Power Inverter Interface', description: 'High efficiency DC-AC conversion stage supporting high surge loads.', metric: 'Efficiency: 98.2%' },
-        { id: '4', x: 45, y: 70, title: 'Automated Aerosol Fire & Climate Protection', description: 'Self-activating fire suppression and HVAC temperature control.', metric: 'Target Temp: 22°C ± 2°C' }
-      ],
-      energyFlowText: 'Solar DC / Grid Inflow → BMS Cell Balancing → High-Density Stored Energy → Ultra-Fast AC Discharge'
+  id: 'envac-storex',
+  name: 'Envac Storex',
+  shortName: 'Envac Storex',
+  tagline: 'Smart Thermal Energy Storage for Lower Cooling Costs',
+  category: 'Thermal Energy Storage',
+
+  summary:
+    'A thermal energy storage system that uses available solar energy during peak sunlight hours to produce and store cooling as ice, reducing the energy and cost required for cooling throughout the day.',
+
+  fullDescription:
+    'Envac Storex is a thermal energy storage solution designed to reduce cooling costs by shifting cooling energy production to periods when solar energy is readily available. During peak sunlight hours, the system uses available energy to produce and store ice, creating a reserve of thermal cooling energy. This stored cooling can then be used later to support cooling demand throughout the day, reducing the need for continuous operation of conventional cooling equipment during expensive or high-demand periods. Available in 1,000L, 2,000L and 3,000L capacities, Envac Storex is designed for facilities with significant and continuous cooling requirements.',
+
+  keyHighlights: [
+    'Stores Cooling Energy as Ice',
+    'Uses Peak Solar Hours to Produce Cooling',
+    'Reduces Cooling Energy Costs',
+    'Shifts Cooling Energy Production to Daytime Solar Hours',
+    'Reduces the Need for Continuous Cooling Equipment Operation',
+    'Available in 1,000L, 2,000L & 3,000L Capacities'
+  ],
+
+  schematicData: {
+    title: 'Storex Thermal Energy Storage & Cooling Cycle',
+
+    energyFlowText:
+      'Solar Energy → Ice Generation → Thermal Energy Storage → Stored Cooling → Cooling Throughout the Day'
+  },
+
+  specs: [
+    {
+      label: 'Available Capacities',
+      value: '1,000L – 3,000L'
     },
-    specs: [
-      { label: 'Energy Storage Capacity', value: '10.2 kWh - 2.5 MWh' },
-      { label: 'Chemistry', value: 'Lithium Iron Phosphate (LiFePO4)' },
-      { label: 'Cycle Life', value: '> 6,000 Cycles @ 90% DoD' },
-      { label: 'Operating Temperature', value: '-20°C to 60°C with HVAC' },
-      { label: 'Communication Interface', value: 'CANbus, RS485, Modbus TCP, Wi-Fi / 4G' }
-    ],
-    variations: [
-      {
-        name: 'Storex Wall-Mount 10.2 kWh',
-        capacity: '10.2 kWh / 100Ah @ 51.2V',
-        idealFor: 'Residential homes & small offices',
-        efficiency: '98% Round-Trip',
-        keyFeatures: ['Slim wall design', 'Plug-and-play CANbus connection', '10 Year Warranty']
-      },
-      {
-        name: 'Storex Tower 30.7 kWh',
-        capacity: '30.7 kWh Modular Rack',
-        idealFor: 'Large estates, commercial shops & solar microgrids',
-        efficiency: '98% Round-Trip',
-        keyFeatures: ['Hot-swappable trays', 'Integrated DC circuit breakers', 'Real-time cloud monitoring']
-      },
-      {
-        name: 'Storex Containerized 500 kWh - 2.5 MWh',
-        capacity: '500 kWh - 2.5 MWh ISO Container',
-        idealFor: 'Factories, utility sub-stations, mining & solar farms',
-        efficiency: '97.5% System Level',
-        keyFeatures: ['Built-in HVAC & aerosol fire system', 'ALMS & MBBS integrated controller', 'Grid frequency stabilization']
-      }
-    ],
-    targetAudience: {
-      who: [
-        'Commercial businesses suffering financial loss from frequent grid outages',
-        'Off-grid estates and mini-grids seeking long-life storage',
-        'Industrial factories wanting peak-shaving to reduce electricity demand charges'
-      ],
-      why: [
-        'Eliminates noisy, expensive diesel generator operating costs',
-        'Safe LiFePO4 chemistry with zero thermal runaway hazard',
-        '15+ year lifespan backed by factory warranty and local support'
-      ],
-      painPointsSolved: [
-        'Daily grid load shedding interrupting business operations',
-        'High cost of running diesel generators ($0.45+/kWh vs $0.08/kWh solar+storage)',
-        'Premature battery death in cheap lead-acid or low-grade lithium batteries'
+    {
+      label: 'Energy Storage Medium',
+      value: 'Ice / Thermal Energy'
+    },
+    {
+      label: 'Primary Energy Source',
+      value: 'Solar Energy'
+    },
+    {
+      label: 'Primary Application',
+      value: 'Cooling Cost Reduction'
+    },
+    {
+      label: 'System Type',
+      value: 'Thermal Energy Storage'
+    }
+  ],
+
+  variations: [
+    {
+      name: 'Storex 1000L',
+      capacity: '1,000 Litres',
+      idealFor:
+        'Small and medium commercial facilities with significant cooling demand',
+      efficiency:
+        'Designed to reduce cooling energy consumption and operating costs',
+      keyFeatures: [
+        'Ice-based thermal storage',
+        'Solar-powered cooling energy production',
+        'Stored cooling for later use',
+        'Compact thermal storage capacity'
       ]
     },
-    heroImage: 'https://images.unsplash.com/photo-1558441719-678280814963?auto=format&fit=crop&w=1200&q=80',
-    illustrationImage: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80'
-  },
-  {
-    id: 'alms',
-    name: 'Automated Load Management System',
-    shortName: 'Automated Load Management System',
-    tagline: 'Controlled Smart Load Shedding Based on Real-Time Battery Percentage',
-    category: 'Smart Control Systems',
-    summary: 'Intelligent micro-controller that dynamically prioritizes, throttles, or shuts down heavy electrical loads based on live battery State-of-Charge (SoC) to guarantee 24/7 power for critical devices.',
-    fullDescription: 'The Envac ALMS (Automated Load Management System) prevents unexpected battery depletion and inverter trips. By continuously reading battery voltage and SoC from Envac Storex or third-party batteries, ALMS automatically manages heavy appliances (HVAC, water heaters, pumps, EV chargers, dryers) in real time according to user-defined priority levels.',
-    keyHighlights: [
-      'Multi-Stage Smart Load Priority (Critical, Essential, Non-Essential)',
-      'Prevents Total Battery Drain & Extends Battery Lifespan by 3x',
-      'Dynamic Frequency Shift & Inverter Overload Prevention',
-      'Mobile App & OLED Physical Panel Configuration'
-    ],
-    schematicData: {
-      title: 'ALMS Logic Control & Load Prioritization Circuit',
-      subtitle: 'Click components to simulate load shedding triggers at varying battery % levels',
-      nodes: [
-        { id: '1', x: 20, y: 50, title: 'SoC Battery Monitor Input', description: 'Reads real-time battery % and discharge current from BMS.', metric: 'Battery SoC: 42%' },
-        { id: '2', x: 48, y: 30, title: 'ALMS Core Micro-PLC Processor', description: 'Executes prioritized load shedding logic algorithms within 10ms.', metric: 'Logic Cycle: 10ms' },
-        { id: '3', x: 78, y: 20, title: 'Critical Loads Relay (100% - 10% SoC)', description: 'Sustains lights, security, internet, refrigeration, medical devices.', metric: 'State: ACTIVE' },
-        { id: '4', x: 78, y: 50, title: 'Essential Loads Relay (100% - 40% SoC)', description: 'Powers ceiling fans, computers, television, water pumping.', metric: 'State: ACTIVE' },
-        { id: '5', x: 78, y: 80, title: 'Heavy Non-Essential Relay (>65% SoC Only)', description: 'Throttles or disconnects AC units, water heaters, EV chargers, pool pumps.', metric: 'State: SHEDDED (Off)' }
-      ],
-      energyFlowText: 'Battery SoC Monitor → ALMS PLC Engine → Dynamic Relay Switching → Optimized Load Curve'
-    },
-    specs: [
-      { label: 'Relay Channels', value: '4 - 32 Independent Channels' },
-      { label: 'Switching Speed', value: '< 8 milliseconds' },
-      { label: 'Current Capacity', value: '30A - 200A per channel relay' },
-      { label: 'Supported Protocols', value: 'CANbus, Modbus RTU, MQTT, Wi-Fi' },
-      { label: 'Battery Compatibility', value: 'Envac Storex, Victron, Pylontech, Growatt, Deye, SMA' }
-    ],
-    variations: [
-      {
-        name: 'ALMS Home Lite (4 Channel)',
-        capacity: '4 x 32A Smart Relays',
-        idealFor: 'Residential solar setups & apartments',
-        efficiency: '100% Inverter Protection',
-        keyFeatures: ['DIN-rail breaker box panel', 'OLED status display', 'Mobile phone app control']
-      },
-      {
-        name: 'ALMS Pro Commercial (12 Channel)',
-        capacity: '12 x 63A Relays with CT Clamps',
-        idealFor: 'Offices, supermarkets, hotels & agricultural farms',
-        efficiency: 'Smart Peak Demand Shaving',
-        keyFeatures: ['Real-time power meter per circuit', 'Custom SoC trigger curves', 'Automated email alerts']
-      },
-      {
-        name: 'ALMS Industrial Matrix (32+ Channel)',
-        capacity: '32 Channel Modular PLC Cabinet',
-        idealFor: 'Factories, heavy machinery plants & microgrids',
-        efficiency: 'Zero Unscheduled Outages',
-        keyFeatures: ['Redundant PLC processors', 'SCADA system integration', 'Generator auto start/stop sync']
-      }
-    ],
-    targetAudience: {
-      who: [
-        'Solar users who experience unexpected inverter trips when heavy appliances start up',
-        'Off-grid homeowners wanting to make battery energy last through long rainy nights',
-        'Facility managers needing to protect critical servers, cold rooms, and security systems'
-      ],
-      why: [
-        'Ensures critical appliances NEVER run out of power unexpectedly',
-        'Saves money by allowing smaller battery banks to perform like much larger systems',
-        'Completely automatic — no human intervention needed to turn off appliances'
-      ],
-      painPointsSolved: [
-        'Inverter tripping when someone turns on a water heater or kettle during a blackout',
-        'Batteries dying at 3 AM because heavy AC units ran unattended overnight',
-        'Shorter battery lifespan caused by deep repetitive high-current discharges'
+
+    {
+      name: 'Storex 2000L',
+      capacity: '2,000 Litres',
+      idealFor:
+        'Hotels, offices, restaurants, retail spaces and medium-sized commercial facilities',
+      efficiency:
+        'Designed for higher cooling demand and greater thermal energy storage',
+      keyFeatures: [
+        'Large thermal energy storage capacity',
+        'Ice-based cooling storage',
+        'Solar energy utilization',
+        'Reduced daytime cooling load'
       ]
     },
-    heroImage: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
-    illustrationImage: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80'
+
+    {
+      name: 'Storex 3000L',
+      capacity: '3,000 Litres',
+      idealFor:
+        'Large commercial facilities, hotels, hospitals, factories and other high-demand cooling applications',
+      efficiency:
+        'Designed for large-scale cooling cost reduction',
+      keyFeatures: [
+        'High-capacity thermal storage',
+        'Ice-based cooling energy storage',
+        'Solar energy utilization',
+        'Supports continuous cooling requirements'
+      ]
+    }
+  ],
+
+  targetAudience: {
+    who: [
+      'Hotels and hospitality facilities with high daily cooling demand',
+      'Commercial buildings and offices with significant air-conditioning loads',
+      'Hospitals and healthcare facilities requiring reliable cooling',
+      'Factories and industrial facilities with substantial cooling requirements',
+      'Restaurants, supermarkets and other businesses where cooling is a major operating cost'
+    ],
+
+    why: [
+      'Uses available solar energy during peak sunlight hours to produce cooling',
+      'Stores cooling energy as ice for use later in the day',
+      'Reduces the amount of energy required for cooling during high-demand periods',
+      'Can lower the operating cost of cooling-intensive facilities',
+      'Helps businesses make better use of available solar energy'
+    ],
+
+    painPointsSolved: [
+      'High electricity costs caused by continuous air-conditioning operation',
+      'High daytime cooling demand and associated energy consumption',
+      'Wasted solar energy during periods of peak solar production',
+      'High operating costs for businesses with large cooling requirements',
+      'The need to maintain cooling while reducing energy consumption'
+    ]
   },
+
+  heroImage:
+    'https://images.unsplash.com/photo-1558441719-678280814963?auto=format&fit=crop&w=1200&q=80',
+
+  illustrationImage:
+    'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80'
+},
+  {
+  id: 'alms',
+  name: 'Automated Load Management System',
+  shortName: 'ALMS',
+  tagline: 'Smart Automatic Load Control Based on Battery Level',
+  category: 'Smart Control Systems',
+
+  summary:
+    'An intelligent load management system that automatically switches off selected heavy appliances as battery levels fall, helping conserve stored energy and keep essential loads powered for longer.',
+
+  fullDescription:
+    'The Envac Automated Load Management System (ALMS) intelligently manages electrical loads based on the available battery level. As battery capacity decreases, ALMS automatically switches off selected heavy or non-essential appliances according to predefined settings. This prevents high-consumption appliances from unnecessarily draining the battery and allows available energy to be reserved for more important loads. By automatically controlling appliances such as air conditioners, water heaters, pumps and other heavy loads, ALMS helps users make better use of their stored energy without having to manually switch appliances off during power outages.',
+
+  keyHighlights: [
+    'Automatic Load Shedding Based on Battery Level',
+    'Prioritizes Essential Loads',
+    'Automatically Switches Off Heavy Appliances',
+    'Helps Prevent Excessive Battery Drain',
+    'Keeps Available Power for Critical Loads',
+    'Reduces the Need for Manual Load Management'
+  ],
+
+  schematicData: {
+    title: 'ALMS Battery-Level Load Management',
+
+    energyFlowText:
+      'Battery Level → ALMS Controller → Load Priority Check → Automatic Load Switching → Conserved Battery Energy'
+  },
+
+  specs: [
+    {
+      label: 'System Function',
+      value: 'Automatic Load Management'
+    },
+    {
+      label: 'Control Method',
+      value: 'Battery-Level Based'
+    },
+    {
+      label: 'Load Management',
+      value: 'Automatic On/Off Switching'
+    },
+    {
+      label: 'Application',
+      value: 'Solar, Inverter & Battery Systems'
+    },
+    {
+      label: 'Controllable Loads',
+      value: 'Appliances & Electrical Circuits'
+    }
+  ],
+
+  variations: [
+    {
+      name: 'ALMS Home',
+      capacity: 'Residential Load Management',
+      idealFor:
+        'Homes, apartments and small solar/inverter systems',
+      efficiency:
+        'Helps conserve battery energy by automatically managing selected appliances',
+      keyFeatures: [
+        'Automatic battery-level monitoring',
+        'Heavy appliance control',
+        'Configurable load priorities',
+        'Automatic load switching'
+      ]
+    },
+
+    {
+      name: 'ALMS Commercial',
+      capacity: 'Multi-Load Management',
+      idealFor:
+        'Offices, shops, hotels, restaurants and other commercial facilities',
+      efficiency:
+        'Helps optimize available battery energy across multiple electrical loads',
+      keyFeatures: [
+        'Multiple load control',
+        'Battery-level load shedding',
+        'Configurable priorities',
+        'Automatic appliance management'
+      ]
+    },
+
+    {
+      name: 'ALMS Industrial',
+      capacity: 'Advanced Load Management',
+      idealFor:
+        'Factories, large facilities and energy-intensive operations',
+      efficiency:
+        'Designed to manage multiple high-consumption electrical loads',
+      keyFeatures: [
+        'Multiple circuit control',
+        'Heavy-load management',
+        'Configurable load thresholds',
+        'Automated load shedding'
+      ]
+    }
+  ],
+
+  targetAudience: {
+    who: [
+      'Solar and inverter users with limited battery capacity',
+      'Homes with several high-consumption appliances',
+      'Businesses that need to preserve battery power during outages',
+      'Facilities with critical loads that must remain powered',
+      'Users looking to automatically manage their electricity consumption'
+    ],
+
+    why: [
+      'Automatically switches off selected heavy appliances when battery levels fall',
+      'Helps preserve battery energy for essential loads',
+      'Reduces the need to manually monitor and switch off appliances',
+      'Helps prevent heavy appliances from unnecessarily draining stored energy',
+      'Makes available battery capacity last longer during power outages'
+    ],
+
+    painPointsSolved: [
+      'Batteries draining quickly because heavy appliances remain switched on',
+      'Air conditioners and water heaters consuming valuable backup power',
+      'Inverters shutting down because of excessive loads',
+      'Having to manually monitor battery levels and switch appliances off',
+      'Essential appliances losing power because non-essential loads consumed the available energy'
+    ]
+  },
+
+  heroImage:
+    'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+
+  illustrationImage:
+    'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1200&q=80'
+},
   {
     id: 'mbbs',
     name: 'Multi-Bank Battery Systems',
@@ -596,13 +724,6 @@ export const PRODUCTS: Product[] = [
     ],
     schematicData: {
       title: 'MBBS Multi-Bank Isolation & Switching Architecture',
-      subtitle: 'Click bank nodes to simulate bank isolation and fault protection',
-      nodes: [
-        { id: '1', x: 20, y: 25, title: 'Battery Bank A (Primary LiFePO4)', description: 'High-power main battery bank active during peak daytime loads.', metric: 'Status: ONLINE (52.1V)' },
-        { id: '2', x: 20, y: 70, title: 'Battery Bank B (Secondary / Legacy)', description: 'Secondary or legacy battery bank providing extended nighttime reserve.', metric: 'Status: STANDBY (51.8V)' },
-        { id: '3', x: 55, y: 48, title: 'MBBS Solid-State Isolation Switch', description: 'Bi-directional MOSFET/IGBT isolation barrier preventing cross-charging.', metric: 'Isolation: > 10MΩ' },
-        { id: '4', x: 80, y: 48, title: 'Unified Inverter DC Bus', description: 'Clean stabilized DC voltage delivered to main power inverters.', metric: 'Bus Volts: 52.0V Stable' }
-      ],
       energyFlowText: 'Isolated Bank Trays → MBBS Solid-State Switch → Zero Cross-Charge Filter → Clean Inverter DC Bus'
     },
     specs: [
@@ -671,13 +792,6 @@ export const PRODUCTS: Product[] = [
     ],
     schematicData: {
       title: 'Smart Home Energy Ecosystem Integration',
-      subtitle: 'Click nodes to inspect automated device control and energy routing',
-      nodes: [
-        { id: '1', x: 18, y: 25, title: 'Solar Forecast & Weather AI', description: 'Monitors cloud cover and predicts solar yield for next 24 hours.', metric: 'Est. Yield: 42 kWh' },
-        { id: '2', x: 50, y: 35, title: 'Central Envac Hub Controller', description: 'Central brain coordinating ALMS, Storex, HVAC, and smart appliances.', metric: 'Latency: < 5ms' },
-        { id: '3', x: 80, y: 20, title: 'HVAC & Thermal Management', description: 'Pre-cools/heats thermal water and living spaces during excess solar hours.', metric: 'Set Temp: 21°C' },
-        { id: '4', x: 80, y: 65, title: 'Smart Sub-Panel Relays & Lighting', description: 'Controls automated lighting scenes, security, and smart outlets.', metric: 'Active Loads: 1.4 kW' }
-      ],
       energyFlowText: 'Weather Forecast → Central Hub AI → Excess Solar Dispatch → Thermal Pre-Cooling & Smart Home Automation'
     },
     specs: [
@@ -739,13 +853,6 @@ export const PRODUCTS: Product[] = [
     ],
     schematicData: {
       title: 'Precision Structural Frame & Thermal Enclosure Schematics',
-      subtitle: 'Click structural joints to inspect material stress ratings and coating specs',
-      nodes: [
-        { id: '1', x: 25, y: 30, title: 'Heavy Structural Steel Beam Frame', description: 'CNC folded Q235B/Q355 structural steel with hot-dip galvanization.', metric: 'Zinc Coating: > 85μm' },
-        { id: '2', x: 55, y: 30, title: 'Vibration & Sealing Gasket Rail', description: 'EPDM weather-sealed isolation mounts preventing electrolytic corrosion.', metric: 'IP Rating: IP66 Water Tight' },
-        { id: '3', x: 80, y: 55, title: 'Thermal Sandwich Insulation Layer', description: 'Fireproof rockwool or polyurethane insulation core protecting equipment.', metric: 'Thermal Resistance: R-28' },
-        { id: '4', x: 45, y: 75, title: 'Anchor Foundation Mounting Plate', description: 'Precision laser cut base plates tested for high wind uplift forces.', metric: 'Wind Load: 180 km/h' }
-      ],
       energyFlowText: 'Laser Metal Cutting → CNC Folding → Hot-Dip Galvanization → Precision Structural Assembly'
     },
     specs: [

@@ -1,0 +1,2 @@
+# Keep client-side routes working when a page is refreshed on Netlify.
+/* /index.html 200

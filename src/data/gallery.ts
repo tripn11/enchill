@@ -62,7 +62,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     imageUrl: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80',
     aspectRatio: 'tall',
     installedYear: '2023',
-    capacityMetric: '300L Polyurethane Storage'
+    capacityMetric: '300L Storage'
   },
   {
     id: 'wh-3',
@@ -144,7 +144,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'cd-2',
     productId: 'cloths-dryer',
     productName: 'Cloths Dryer',
-    title: 'Off-Grid SmartDry Installation in Alpine Chalet',
+    title: 'Off-Grid SmartDry Installation in Emerald Homes',
     location: 'Snowy Peak Cabin',
     description: 'Envac SmartDry Residential 9kg unit installed in a completely off-grid mountain cabin, allowing laundry drying without overloading the solar inverter.',
     imageUrl: 'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1000&q=80',
@@ -170,13 +170,13 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'es-1',
     productId: 'envac-storex',
     productName: 'Envac Storex',
-    title: '250 kWh Containerized Storex BESS at Steel Works',
+    title: '250 kWh Containerized Storex at Steel Works',
     location: 'Vanguard Industrial Zone',
     description: '250 kWh containerized Envac Storex LiFePO4 battery storage providing peak shaving and emergency back-up power for heavy industrial induction equipment.',
     imageUrl: 'https://images.unsplash.com/photo-1558441719-678280814963?auto=format&fit=crop&w=1200&q=80',
     aspectRatio: 'big',
     installedYear: '2024',
-    capacityMetric: '250 kWh / 100 kW BESS'
+    capacityMetric: '250 kWh / 100 kW '
   },
   {
     id: 'es-2',

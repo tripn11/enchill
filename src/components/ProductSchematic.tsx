@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
-import { ProductSchematicData, SchematicNode } from '../types';
+import { ProductSchematicData } from '../types';
 import {
   FaMicrochip as Cpu,
   FaChartLine as Activity,
   FaBolt as Zap,
   FaPlay as Play,
-  FaRotate as RotateCcw,
-  FaCircleInfo as Info,
-  FaCircleCheck as CheckCircle2
 } from 'react-icons/fa6';
 
 interface ProductSchematicProps {
@@ -16,7 +13,6 @@ interface ProductSchematicProps {
 }
 
 export const ProductSchematic: React.FC<ProductSchematicProps> = ({ data, productName }) => {
-  const [selectedNode, setSelectedNode] = useState<SchematicNode | null>(data.nodes[0] || null);
   const [isFlowActive, setIsFlowActive] = useState<boolean>(true);
 
   return (
@@ -34,9 +30,6 @@ export const ProductSchematic: React.FC<ProductSchematicProps> = ({ data, produc
           <h3 className="schematic-title">
             {data.title}
           </h3>
-          <p className="schematic-subtitle">
-            {data.subtitle}
-          </p>
         </div>
 
         {/* Live Simulation Controls */}
@@ -50,14 +43,6 @@ export const ProductSchematic: React.FC<ProductSchematicProps> = ({ data, produc
             <span>{isFlowActive ? 'Live Telemetry Active' : 'Simulation Paused'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => setSelectedNode(data.nodes[0] || null)}
-            className="schematic-reset-btn"
-            title="Reset telemetry view"
-          >
-            <RotateCcw size={14} />
-          </button>
         </div>
       </div>
 
@@ -97,33 +82,6 @@ export const ProductSchematic: React.FC<ProductSchematicProps> = ({ data, produc
             />
           </svg>
 
-          {/* Interactive Schematic Callout Hotspots */}
-          {data.nodes.map(node => {
-            const isSelected = selectedNode?.id === node.id;
-            return (
-              <button
-                key={node.id}
-                type="button"
-                onClick={() => setSelectedNode(node)}
-                style={{ left: `${node.x}%`, top: `${node.y}%` }}
-                className={`schematic-node-btn ${isSelected ? 'selected' : ''}`}
-              >
-                {/* Pulse Ring */}
-                <div className="schematic-node-ring" />
-
-                {/* Hotspot Button Icon */}
-                <div className="schematic-node-icon">
-                  {node.id}
-                </div>
-
-                {/* Node Label */}
-                <span className="schematic-node-label">
-                  {node.title}
-                </span>
-              </button>
-            );
-          })}
-
           {/* Schematic Diagram Blueprint Overlay Illustration */}
           <div className="schematic-canvas-footer">
             <span>ENVAC SCHEMATIC CODE: ENV-{productName.substring(0, 3).toUpperCase()}-2026</span>
@@ -133,61 +91,6 @@ export const ProductSchematic: React.FC<ProductSchematicProps> = ({ data, produc
           </div>
         </div>
 
-        {/* Selected Node Telemetry & Component Inspection Card */}
-        <div className="schematic-inspector-card">
-          <div>
-            <div className="schematic-inspector-header">
-              <span className="inspector-label">
-                <Info size={15} /> NODE TELEMETRY INSPECTOR
-              </span>
-              <span className="node-badge">
-                ID #{selectedNode?.id || '0'}
-              </span>
-            </div>
-
-            {selectedNode ? (
-              <div className="schematic-inspector-body">
-                <div>
-                  <h4 className="inspector-node-title">
-                    {selectedNode.title}
-                  </h4>
-                  {selectedNode.metric && (
-                    <div className="schematic-inspector-metric">
-                      <Zap size={14} />
-                      <span>{selectedNode.metric}</span>
-                    </div>
-                  )}
-                </div>
-
-                <p className="schematic-inspector-desc">
-                  {selectedNode.description}
-                </p>
-
-                <div className="inspector-specs-rows">
-                  <div className="spec-item">
-                    <span>Component Health:</span>
-                    <span className="status-val">
-                      <CheckCircle2 size={13} /> 100% Optimal
-                    </span>
-                  </div>
-                  <div className="spec-item">
-                    <span>Safety Margin:</span>
-                    <span className="cert-val">Class-A Certified</span>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <div className="schematic-inspector-desc" style={{ textAlign: 'center', marginTop: '1.5rem' }}>
-                Click any numbered node on the blueprint to view telemetry details.
-              </div>
-            )}
-          </div>
-
-          <div className="schematic-inspector-footer">
-            <span>Envac Local Patent Spec</span>
-            <span className="verified-tag">Verified Safe</span>
-          </div>
-        </div>
       </div>
 
       {/* Energy Flow Banner */}

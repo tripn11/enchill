@@ -19,20 +19,8 @@ export interface ProductVariation {
   keyFeatures: string[];
 }
 
-export interface SchematicNode {
-  id: string;
-  x: number; // percentage 0-100
-  y: number; // percentage 0-100
-  title: string;
-  description: string;
-  status?: string;
-  metric?: string;
-}
-
 export interface ProductSchematicData {
   title: string;
-  subtitle: string;
-  nodes: SchematicNode[];
   energyFlowText: string;
 }
 

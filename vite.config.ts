@@ -1,10 +1,20 @@
 import react from '@vitejs/plugin-react';
+import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+// Static hosts such as GitHub Pages request 404.html for deep links.
+// Copying the SPA entry point there allows the client router to render the route.
+const staticSpaFallback = () => ({
+  name: 'static-spa-fallback',
+  closeBundle() {
+    fs.copyFileSync(path.resolve(__dirname, 'dist/index.html'), path.resolve(__dirname, 'dist/404.html'));
+  },
+});
+
 export default defineConfig(() => {
   return {
-    plugins: [react()],
+    plugins: [react(), staticSpaFallback()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

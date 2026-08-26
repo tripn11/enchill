@@ -173,6 +173,8 @@
   background-color: $white;
   z-index: 99;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
   border-top: 1px solid $slate-200;
   display: flex;
@@ -180,6 +182,13 @@
 
   @media (min-width: 992px) {
     display: none;
+  }
+}
+
+/* Keep the full wordmark readable without crowding the mobile menu button. */
+@media (max-width: 991px) {
+  .brand-lockup-md .brand-name {
+    font-size: 0.875rem;
   }
 }
 
