@@ -67,8 +67,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Logo with Link */}
             <Link href="/" onClick={closeMobileMenu} className="nav-logo-btn">
               <span className="brand-lockup brand-lockup-md">
-                <img src="/images/logo.png" alt="Envac Energy Solutions" className="brand-logo-image" />
-                <span className="brand-name">ENVAC ENERGY SOLUTIONS</span>
+                <img src="/images/logo.png" alt="Enchill Nigeria" className="brand-logo-image" />
+                <span className="brand-name">ENCHILL NIGERIA</span>
               </span>
             </Link>
 

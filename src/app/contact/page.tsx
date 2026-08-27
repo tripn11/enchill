@@ -49,7 +49,7 @@ export default function ContactPage() {
       <section className="contact-hero-banner">
         <img
           src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80"
-          alt="Envac Engineering Operations"
+          alt="Enchill Nigeria Engineering Operations"
           className="contact-hero-bg-img"
           referrerPolicy="no-referrer"
         />
@@ -84,7 +84,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="success-title">Enquiry Received!</h3>
                 <p className="success-desc">
-                  Thank you for reaching out to Envac Energy Solutions. Your request (Ref: #ENV-ENQ-{Math.floor(1000 + Math.random() * 9000)}) has been routed to our technical engineering team.
+                  Thank you for reaching out to Enchill Nigeria. Your request (Ref: #ENV-ENQ-{Math.floor(1000 + Math.random() * 9000)}) has been routed to our technical engineering team.
                 </p>
                 <button
                   type="button"

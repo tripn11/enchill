@@ -114,7 +114,7 @@ export default function GalleryPage() {
               Engineering Installations & Field Gallery
             </h1>
             <p className="gallery-subtext">
-              Browse actual photographs of Envac energy-saving equipment operating across medical facilities, agricultural farms, hospitality resorts, and industrial buildings throughout Africa.
+              Browse actual photographs of Enchill Nigeria energy-saving equipment operating across medical facilities, agricultural farms, hospitality resorts, and industrial buildings throughout Africa.
             </p>
           </div>
         </section>

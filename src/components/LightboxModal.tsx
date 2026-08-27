@@ -51,7 +51,7 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <div className="lightbox-badge">
             <ShieldCheck size={14} />
-            <span>ENVAC FIELD DEPLOYMENT</span>
+            <span>ENCHILL NIGERIA FIELD DEPLOYMENT</span>
           </div>
           <span className="lightbox-counter">
             {currentIndex + 1} of {totalItems}

@@ -37,8 +37,8 @@ export default function Loading() {
           className="loading-brand-stage"
         >
           <div className="brand-lockup brand-lockup-xl">
-            <img src="/images/logo.png" alt="Envac Energy Solutions" className="brand-logo-image" />
-            <span className="brand-name">ENVAC ENERGY SOLUTIONS</span>
+            <img src="/images/logo.png" alt="Enchill Nigeria" className="brand-logo-image" />
+            <span className="brand-name">ENCHILL NIGERIA</span>
           </div>
         </motion.div>
 

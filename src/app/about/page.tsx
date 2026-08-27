@@ -49,7 +49,7 @@ export default function AboutPage() {
       label: 'Research & Development'
     },
     {
-      stat: '230+',
+      stat: '200+',
       label: 'Successful Installations'
     },
     {
@@ -57,7 +57,7 @@ export default function AboutPage() {
       label: 'Energy Cost Savings'
     },
     {
-      stat: '10',
+      stat: '13',
       label: 'Proprietary Patented Technologies'
     }
   ];
@@ -80,7 +80,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="whoweare-lead-paragraph">
-              For over 7 years, ENVAC has researched, developed, and deployed innovative energy-saving technologies designed specifically for African conditions. We help businesses and households drastically reduce electricity and diesel expenditure without sacrificing comfort or productivity.
+              For over 7 years, Enchill Nigeria has researched, developed, and deployed innovative energy-saving technologies designed specifically for African conditions. We help businesses and households drastically reduce electricity and diesel expenditure without sacrificing comfort or productivity.
             </p>
           </motion.div>
         </section>
@@ -267,7 +267,7 @@ export default function AboutPage() {
           className="about-bottom-cta"
         >
           <div className="cta-left">
-            <h3 className="cta-heading">Ready to Lower Energy Costs with ENVAC?</h3>
+            <h3 className="cta-heading">Ready to Lower Energy Costs with Enchill Nigeria?</h3>
             <p className="cta-desc">
               Connect directly with our engineering team for technical feasibility, energy load sizing, and system quotes.
             </p>

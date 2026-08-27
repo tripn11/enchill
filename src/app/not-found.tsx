@@ -10,7 +10,7 @@ export default function NotFound() {
       </div>
       <h1 className="text-4xl font-black text-slate-900 mb-2">404 - Page Not Found</h1>
       <p className="text-slate-600 max-w-md mb-8 text-sm">
-        The route or technology specification you requested could not be located on the ENVAC platform.
+        The route or technology specification you requested could not be located on the Enchill Nigeria platform.
       </p>
       <Link
         href="/"

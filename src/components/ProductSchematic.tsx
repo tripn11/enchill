@@ -84,7 +84,7 @@ export const ProductSchematic: React.FC<ProductSchematicProps> = ({ data, produc
 
           {/* Schematic Diagram Blueprint Overlay Illustration */}
           <div className="schematic-canvas-footer">
-            <span>ENVAC SCHEMATIC CODE: ENV-{productName.substring(0, 3).toUpperCase()}-2026</span>
+            <span>ENCHILL NIGERIA SCHEMATIC CODE: ENV-{productName.substring(0, 3).toUpperCase()}-2026</span>
             <span className="status-active">
               {isFlowActive ? 'SYSTEM DYNAMICS: ACTIVE' : 'SYSTEM DYNAMICS: STANDBY'}
             </span>

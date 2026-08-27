@@ -17,8 +17,8 @@ export const Footer: React.FC<FooterProps> = ({}) => {
           <div className="footer-brand-col">
             <Link href="/">
               <span className="brand-lockup brand-lockup-md">
-                <img src="/images/logo.png" alt="Envac Energy Solutions" className="brand-logo-image" />
-                <span className="brand-name">ENVAC ENERGY SOLUTIONS</span>
+                <img src="/images/logo.png" alt="Enchill Nigeria" className="brand-logo-image" />
+                <span className="brand-name">ENCHILL NIGERIA</span>
               </span>
             </Link>
             <p className="footer-brand-desc">
@@ -115,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({}) => {
         {/* Bottom Copyright Bar */}
         <div className="footer-bottom-bar">
           <p className="footer-copy-text">
-            © {new Date().getFullYear()} Envac Energy Solutions Ltd. All rights reserved.
+            © {new Date().getFullYear()} Enchill Nigeria Ltd. All rights reserved.
           </p>
           <div className="footer-legal-links">
             <span>Privacy Policy</span>

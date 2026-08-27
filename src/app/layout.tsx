@@ -3,7 +3,7 @@ import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 
 export const metadata = {
-  title: 'ENVAC Energy Solutions | Innovative Energy Efficiency Technologies for Africa',
+  title: 'Enchill Nigeria | Innovative Energy Efficiency Technologies for Africa',
   description: 'Reducing Energy Consumption. Lowering Costs. Building a Sustainable Future.',
   keywords: 'Thermal Water Heaters, Storex BESS, ALMS, MBBS, Energy Efficiency Africa'
 };

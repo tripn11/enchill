@@ -1,13 +1,13 @@
 import { Achievement, Testimonial } from '../types';
 
 export const COMPANY_INFO = {
-  name: 'Envac Energy Solutions',
+  name: 'Enchill Nigeria',
   trademark: 'Enchill®',
   foundedYear: 2017,
   tagline: 'Innovative Energy Efficiency Technologies for Africa',
   subtitle: 'Reducing Energy Consumption. Lowering Costs. Building a Sustainable Future.',
   overview:
-    'For over 7 years, ENVAC has researched, developed, and deployed innovative energy-saving technologies designed specifically for African conditions. We help businesses and households drastically reduce electricity and diesel expenditure without sacrificing comfort or productivity.',
+    'For over 7 years, Enchill Nigeria has researched, developed, and deployed innovative energy-saving technologies designed specifically for African conditions. We help businesses and households drastically reduce electricity and diesel expenditure without sacrificing comfort or productivity.',
   opportunity: {
     title: 'The Energy Opportunity',
     subtitle: 'Solving Africa’s energy challenges through tailored efficiency breakthroughs.',
@@ -26,13 +26,13 @@ export const COMPANY_INFO = {
       },
       {
         title: 'Engineered for African Conditions',
-        description: 'ENVAC develops practical, climate-resilient energy-saving technologies designed specifically for African operating environments.'
+        description: 'Enchill Nigeria develops practical, climate-resilient energy-saving technologies designed specifically for African operating environments.'
       }
     ]
   },
   whoWeAre: {
     title: 'Who We Are',
-    intro: 'For over 7 years, ENVAC has researched, developed, and deployed innovative energy-saving technologies.',
+    intro: 'For over 7 years, Enchill Nigeria has researched, developed, and deployed innovative energy-saving technologies.',
     highlights: [
       '7+ years of research and product development',
       'Over 230 successful installations',
