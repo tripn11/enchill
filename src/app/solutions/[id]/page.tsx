@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { PRODUCTS } from '../../../data/products';
 import { GALLERY_ITEMS } from '../../../data/gallery';
-import { COMPANY_INFO } from '../../../data/company';
 import { LightboxModal } from '../../../components/LightboxModal';
+import { HOW_IT_WORKS_COMPONENTS } from '../../../components/How-it-works';
 import {
   FaUsers as Users,
   FaAward as Award,
@@ -23,6 +23,11 @@ export default function SolutionDetailPage({ id: paramId }: SolutionDetailPagePr
   // Extract solution id or fallback to nature-breeze
   const solutionId = paramId || (typeof window !== 'undefined' ? window.location.pathname.split('/').pop() : 'nature-breeze') || 'nature-breeze';
   const product = PRODUCTS.find(p => p.id === solutionId) || PRODUCTS[0];
+
+  // Each product owns its own "How It Works" component; products without
+  // one (e.g. nature-breeze, cloths-dryer, fabrications) fall back to the
+  // static illustration image below.
+  const HowItWorks = HOW_IT_WORKS_COMPONENTS[product.id];
 
   // Gallery state for interactive lightbox modal
   const [selectedGalleryIdx, setSelectedGalleryIdx] = useState<number | null>(null);
@@ -195,8 +200,10 @@ export default function SolutionDetailPage({ id: paramId }: SolutionDetailPagePr
 
           {/* =========================================================
               4. HOW IT OPERATES SECTION
-              (Illustration Picture Showing Product In Use)
+              Each product renders its own independent component; products
+              without one fall back to the static illustration image.
           ========================================================= */}
+
           <section className="how-it-works-section">
             <div className="how-it-works-header">
               <h2 className="section-headline">
@@ -204,21 +211,31 @@ export default function SolutionDetailPage({ id: paramId }: SolutionDetailPagePr
               </h2>
             </div>
 
-            {/* Picture Illustrating Product Use */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="how-use-illustration-card"
-            >
-              <img
-                src={product.illustrationImage || product.heroImage}
-                alt={`${product.name} in operation`}
-                className="illustration-img"
-                referrerPolicy="no-referrer"
-              />
-            </motion.div>
+            {HowItWorks ? (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+              >
+                <HowItWorks />
+              </motion.div>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="how-use-illustration-card"
+              >
+                <img
+                  src={product.illustrationImage || product.heroImage}
+                  alt={`${product.name} in operation`}
+                  className="illustration-img"
+                  referrerPolicy="no-referrer"
+                />
+              </motion.div>
+            )}
           </section>
 
           {/* =========================================================

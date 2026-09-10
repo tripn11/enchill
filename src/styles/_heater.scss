@@ -1,0 +1,557 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* =========================================================
+   WATER HEATER — HOW IT WORKS (dedicated partial)
+   Self-contained: import this alongside _solutions.scss, e.g.
+     @use 'how-it-works-waterheater';
+   in your main stylesheet index.
+
+   This is a straight extraction of the generic node-graph schematic
+   plus the appliance/output node treatment (filament + hot/cold tank
+   icons) that only Water Heater's component uses. Nothing here is
+   shared with any other product's How-It-Works partial.
+========================================================= */
+
+.schematic-wrapper {
+  background: $slate-950;
+  border-radius: $radius-2xl;
+  padding: 1.5rem;
+  color: $slate-100;
+  box-shadow: $shadow-xl;
+  border: 1px solid $slate-800;
+  position: relative;
+  overflow: hidden;
+
+  @media (min-width: 768px) {
+    padding: 2rem;
+  }
+
+  .schematic-bg-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    pointer-events: none;
+    background-image: radial-gradient(#38bdf8 1px, transparent 1px),
+      linear-gradient(to right, #1e293b 1px, transparent 1px),
+      linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+    background-size: 24px 24px, 48px 48px, 48px 48px;
+  }
+
+  .schematic-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .schematic-title-group {
+      .schematic-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: $sky-400;
+        font-family: $font-mono;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+      }
+
+      .schematic-title {
+        font-family: $font-display;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: $white;
+        letter-spacing: -0.01em;
+
+        @media (min-width: 768px) {
+          font-size: 1.5rem;
+        }
+      }
+
+      .schematic-subtitle {
+        font-size: 0.75rem;
+        color: $slate-400;
+        margin-top: 0.25rem;
+      }
+    }
+
+    .schematic-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      border-radius: $radius-xl;
+      padding: 0.35rem;
+      align-self: flex-start;
+
+      @media (min-width: 768px) {
+        align-self: auto;
+      }
+
+      .schematic-toggle-btn {
+        @include button-reset;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.75rem;
+        border-radius: $radius-lg;
+        font-size: 0.75rem;
+        font-weight: 700;
+        transition: $transition-fast;
+
+        &.active {
+          background: $sky-500;
+          color: $slate-950;
+          box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+        }
+
+        &.paused {
+          background: $slate-800;
+          color: $slate-300;
+
+          &:hover {
+            background: $slate-700;
+            color: $white;
+          }
+        }
+      }
+
+      .schematic-reset-btn {
+        @include button-reset;
+        padding: 0.4rem;
+        border-radius: $radius-lg;
+        color: $slate-400;
+        transition: $transition-fast;
+
+        &:hover {
+          background: $slate-800;
+          color: $white;
+        }
+      }
+    }
+  }
+
+  .schematic-stage-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1.8fr 1fr;
+    }
+  }
+
+  .schematic-canvas-box {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: $radius-2xl;
+    border: 1px solid rgba(30, 41, 59, 0.9);
+    padding: 1.5rem;
+    position: relative;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+
+    .schematic-svg-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      stroke: rgba(56, 189, 248, 0.3);
+      stroke-width: 2;
+    }
+
+    .schematic-node-btn {
+      @include button-reset;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      .schematic-node-ring {
+        position: absolute;
+        inset: -8px;
+        border-radius: $radius-full;
+        transition: $transition-fast;
+      }
+
+      &.selected .schematic-node-ring {
+        background: rgba(56, 189, 248, 0.3);
+        animation: schematic-pulse 2s infinite;
+      }
+
+      .schematic-node-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: $radius-full;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: $font-mono;
+        font-weight: 800;
+        font-size: 0.8125rem;
+        border: 2px solid rgba(56, 189, 248, 0.6);
+        background: $slate-900;
+        color: $sky-400;
+        box-shadow: $shadow-md;
+        transition: $transition-fast;
+      }
+
+      &.selected .schematic-node-icon {
+        background: $sky-500;
+        color: $slate-950;
+        border-color: $white;
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(14, 165, 233, 0.6);
+      }
+
+      &:hover .schematic-node-icon {
+        border-color: $sky-400;
+        background: #082f49;
+      }
+
+      .schematic-node-label {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: 0.4rem;
+        white-space: nowrap;
+        padding: 0.2rem 0.5rem;
+        border-radius: $radius-sm;
+        background: rgba(2, 6, 23, 0.9);
+        border: 1px solid $slate-800;
+        font-size: 0.625rem;
+        font-family: $font-mono;
+        font-weight: 600;
+        color: $slate-300;
+        pointer-events: none;
+      }
+    }
+
+    .schematic-canvas-footer {
+      position: absolute;
+      left: 1.5rem;
+      right: 1.5rem;
+      bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.6875rem;
+      font-family: $font-mono;
+      color: $slate-500;
+      border-top: 1px solid rgba(30, 41, 59, 0.8);
+      padding-top: 0.75rem;
+      pointer-events: none;
+
+      .status-active {
+        color: $sky-400;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .schematic-inspector-card {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: $radius-2xl;
+    border: 1px solid $slate-800;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .schematic-inspector-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-family: $font-mono;
+      color: $slate-400;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid $slate-800;
+
+      .inspector-label {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: $sky-400;
+        font-weight: 800;
+      }
+
+      .node-badge {
+        background: #082f49;
+        color: $sky-300;
+        padding: 0.2rem 0.5rem;
+        border-radius: $radius-sm;
+        border: 1px solid #0369a1;
+        font-weight: 800;
+      }
+    }
+
+    .schematic-inspector-body {
+      padding: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+
+      .inspector-node-title {
+        font-size: 1.125rem;
+        font-weight: 800;
+        color: $white;
+        line-height: 1.25;
+      }
+
+      .schematic-inspector-metric {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: rgba(14, 165, 233, 0.1);
+        color: $sky-300;
+        font-family: $font-mono;
+        font-size: 0.75rem;
+        padding: 0.3rem 0.65rem;
+        border-radius: $radius-md;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        align-self: flex-start;
+      }
+
+      .schematic-inspector-desc {
+        font-size: 0.75rem;
+        color: $slate-300;
+        line-height: 1.6;
+        background: rgba(2, 6, 23, 0.6);
+        padding: 0.75rem;
+        border-radius: $radius-xl;
+        border: 1px solid $slate-800;
+      }
+
+      .inspector-specs-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        padding-top: 0.5rem;
+        font-size: 0.75rem;
+        font-family: $font-mono;
+
+        .spec-item {
+          display: flex;
+          justify-content: space-between;
+          color: $slate-400;
+
+          .status-val {
+            color: $emerald-400;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+          }
+
+          .cert-val {
+            color: $sky-300;
+          }
+        }
+      }
+    }
+
+    .schematic-inspector-footer {
+      padding-top: 0.85rem;
+      border-top: 1px solid $slate-800;
+      font-size: 0.6875rem;
+      font-family: $font-mono;
+      color: $slate-400;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .verified-tag {
+        color: $emerald-400;
+      }
+    }
+  }
+
+  .schematic-flow-banner {
+    background: rgba(8, 47, 73, 0.6);
+    border: 1px solid rgba(3, 105, 161, 0.6);
+    border-radius: $radius-xl;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 10;
+
+    .flow-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: $radius-lg;
+      background: rgba(14, 165, 233, 0.2);
+      color: $sky-400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .flow-text-group {
+      font-size: 0.75rem;
+
+      .flow-title {
+        font-weight: 700;
+        color: $sky-200;
+        display: block;
+      }
+
+      .flow-sequence {
+        color: $sky-300;
+        font-family: $font-mono;
+        font-size: 0.6875rem;
+      }
+    }
+  }
+
+  /* Small live-status dot in the eyebrow */
+  .schematic-live-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: $radius-full;
+    background: $emerald-400;
+    box-shadow: 0 0 8px $emerald-400;
+  }
+
+  /* Bigger, centered appliance node — sits mid-canvas as the hub */
+  .schematic-node-btn.node-appliance {
+    cursor: default;
+
+    .schematic-node-icon {
+      width: 56px;
+      height: 56px;
+      border-color: rgba(245, 158, 11, 0.7);
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, $slate-900 70%);
+      color: #fbbf24;
+    }
+
+    .schematic-filament-icon {
+      width: 34px;
+      height: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 2px solid #fbbf24;
+      border-radius: 3px;
+      background: #451a03;
+      box-shadow: inset 0 0 0 2px rgba(251, 191, 36, 0.16);
+    }
+
+    .schematic-filament-coil {
+      width: 20px;
+      height: 12px;
+      border-top: 2px solid #fde68a;
+      border-bottom: 2px solid #fde68a;
+      transform: skewY(-18deg);
+      box-shadow: 0 0 7px rgba(253, 230, 138, 0.9);
+    }
+
+    .schematic-node-label {
+      font-size: 0.6875rem;
+      color: $slate-300;
+    }
+  }
+
+  /* Output node (tank / reservoir) — tone driven by product type */
+  .schematic-node-btn.node-output {
+    cursor: default;
+
+    .schematic-node-icon {
+      width: auto;
+      height: auto;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    &.tone-hot .schematic-node-icon {
+      border-color: transparent;
+      background: transparent;
+      color: #fecaca;
+      color: red;
+      box-shadow: none;
+    }
+
+    .schematic-tank-icon {
+      width: 25px;
+      height: 31px;
+      display: block;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #fecaca;
+      border-radius: 5px 5px 8px 8px;
+      background: #991b1b;
+    }
+
+    .schematic-tank-icon::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      right: 3px;
+      height: 7px;
+      border: 2px solid #fecaca;
+      border-radius: 50%;
+      background: #7f1d1d;
+    }
+
+    .schematic-tank-water {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 17px;
+      background: #f87171;
+      border-top: 2px solid #fecaca;
+      opacity: 0.95;
+    }
+
+    &.tone-hot .schematic-node-ring {
+      display: none;
+    }
+
+    &.tone-cold .schematic-node-icon {
+      border-color: rgba(56, 189, 248, 0.7);
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.25) 0%, $slate-900 75%);
+      color: #7dd3fc;
+    }
+
+    &.tone-cold .schematic-node-ring {
+      display: none;
+    }
+  }
+}
+
+@keyframes schematic-pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  70% { transform: scale(1.9); opacity: 0; }
+  100% { transform: scale(1.9); opacity: 0; }
+}

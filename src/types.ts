@@ -19,11 +19,6 @@ export interface ProductVariation {
   keyFeatures: string[];
 }
 
-export interface ProductSchematicData {
-  title: string;
-  energyFlowText: string;
-}
-
 export interface Product {
   id: ProductId;
   name: string;
@@ -33,7 +28,6 @@ export interface Product {
   summary: string;
   fullDescription: string;
   keyHighlights: string[];
-  schematicData: ProductSchematicData;
   specs: { label: string; value: string }[];
   variations: ProductVariation[];
   targetAudience: {

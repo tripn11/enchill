@@ -1,0 +1,606 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* =========================================================
+   DISTILLER — HOW IT WORKS (dedicated partial)
+   Self-contained: import this alongside _solutions.scss, e.g.
+     @use 'how-it-works-distiller';
+   in your main stylesheet index. The old `.apparatus-schematic-wrapper`
+   block inside _solutions.scss can be removed once this is wired in.
+========================================================= */
+
+.distiller-how-it-works {
+  position: relative;
+  background: $slate-950;
+  border-radius: $radius-2xl;
+  padding: 1.5rem;
+  color: $slate-100;
+  box-shadow: $shadow-xl;
+  border: 1px solid $slate-800;
+  overflow: hidden;
+
+  @media (min-width: 768px) {
+    padding: 2rem;
+  }
+
+  .dhiw-bg-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    pointer-events: none;
+    background-image: radial-gradient(#38bdf8 1px, transparent 1px),
+      linear-gradient(to right, #1e293b 1px, transparent 1px),
+      linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+    background-size: 24px 24px, 48px 48px, 48px 48px;
+  }
+
+  /* ---- Header ---- */
+  .dhiw-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .dhiw-title-group {
+    .dhiw-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $sky-400;
+      font-family: $font-mono;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .dhiw-live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: $radius-full;
+      background: $emerald-400;
+      box-shadow: 0 0 8px $emerald-400;
+    }
+
+    .dhiw-title {
+      font-family: $font-display;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: $white;
+      letter-spacing: -0.01em;
+
+      @media (min-width: 768px) {
+        font-size: 1.5rem;
+      }
+    }
+
+    .dhiw-subtitle {
+      font-size: 0.75rem;
+      color: $slate-400;
+      margin-top: 0.25rem;
+      max-width: 480px;
+    }
+  }
+
+  .dhiw-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(51, 65, 85, 0.8);
+    border-radius: $radius-xl;
+    padding: 0.35rem;
+    align-self: flex-start;
+
+    @media (min-width: 768px) {
+      align-self: auto;
+    }
+
+    .dhiw-toggle-btn {
+      @include button-reset;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: $radius-lg;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: $transition-fast;
+
+      &.active {
+        background: $sky-500;
+        color: $slate-950;
+        box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+      }
+
+      &.paused {
+        background: $slate-800;
+        color: $slate-300;
+
+        &:hover {
+          background: $slate-700;
+          color: $white;
+        }
+      }
+    }
+
+    .dhiw-reset-btn {
+      @include button-reset;
+      padding: 0.4rem;
+      border-radius: $radius-lg;
+      color: $slate-400;
+      transition: $transition-fast;
+
+      &:hover {
+        background: $slate-800;
+        color: $white;
+      }
+    }
+  }
+
+  /* ---- Spec badge row ---- */
+  .dhiw-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    position: relative;
+    z-index: 10;
+
+    .dhiw-badge {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: $radius-lg;
+      padding: 0.55rem 0.9rem;
+
+      .dhiw-badge-value {
+        font-family: $font-mono;
+        font-size: 0.9375rem;
+        font-weight: 800;
+        color: $sky-300;
+      }
+
+      .dhiw-badge-label {
+        font-size: 0.625rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: $slate-500;
+        font-weight: 700;
+      }
+    }
+  }
+
+  /* ---- Stage grid: canvas + inspector ---- */
+  .dhiw-stage-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1.8fr 1fr;
+    }
+  }
+
+  .dhiw-canvas {
+    position: relative;
+    min-height: 340px;
+    border-radius: $radius-2xl;
+    background: radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.08), transparent 60%), rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(30, 41, 59, 0.9);
+    overflow: hidden;
+    padding-bottom: 2.5rem;
+  }
+
+  .dhiw-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dhiw-vessel-outline {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.55);
+    stroke-width: 2;
+  }
+
+  .dhiw-water-surface,
+  .dhiw-condensate-surface {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dhiw-ripple-shimmer 4s ease-in-out infinite;
+  }
+
+  .dhiw-steam-line {
+    fill: none;
+    stroke: #fb923c;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0.6;
+
+    &.s1 { animation: dhiw-steam-rise 3.4s ease-in-out infinite; }
+    &.s2 { animation: dhiw-steam-rise 3.4s ease-in-out infinite 0.9s; opacity: 0.4; }
+    &.s3 { animation: dhiw-steam-rise 3.4s ease-in-out infinite 1.8s; opacity: 0.3; }
+  }
+
+  .dhiw-pipe-line {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.65);
+    stroke-width: 3;
+  }
+
+  .dhiw-vapor-particle {
+    fill: #fbbf24;
+    filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.8));
+  }
+
+  .dhiw-heat-halo {
+    animation: dhiw-heat-pulse 2.4s ease-in-out infinite;
+  }
+
+  .dhiw-heat-plate {
+    fill: #1e293b;
+    stroke: rgba(251, 191, 36, 0.55);
+    stroke-width: 1.5;
+  }
+
+  .dhiw-heat-wave {
+    fill: none;
+    stroke: #fbbf24;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    opacity: 0.55;
+    transform-box: fill-box;
+    transform-origin: center;
+
+    &.w1 { animation: dhiw-steam-rise 2.2s ease-in-out infinite; }
+    &.w2 { animation: dhiw-steam-rise 2.2s ease-in-out infinite 0.6s; opacity: 0.35; }
+  }
+
+  .dhiw-drip {
+    fill: #7dd3fc;
+    filter: drop-shadow(0 0 3px rgba(125, 211, 252, 0.8));
+
+    &.d1 { animation: dhiw-drip-fall 2.6s ease-in infinite; }
+    &.d2 { animation: dhiw-drip-fall 2.6s ease-in infinite 1.3s; }
+  }
+
+  .dhiw-ripple {
+    fill: none;
+    stroke: rgba(125, 211, 252, 0.6);
+    stroke-width: 1.5;
+
+    &.r1 { animation: dhiw-ripple-expand 2.6s ease-out infinite; }
+    &.r2 { animation: dhiw-ripple-expand 2.6s ease-out infinite 1.3s; }
+  }
+
+  .dhiw-readout-pill {
+    fill: rgba(2, 6, 23, 0.8);
+    stroke: rgba(251, 146, 60, 0.4);
+    stroke-width: 1;
+  }
+
+  .dhiw-readout-text {
+    font-family: $font-mono;
+    font-size: 12px;
+    font-weight: 700;
+    fill: #fdba74;
+  }
+
+  .dhiw-gauge-track {
+    fill: none;
+    stroke: rgba(51, 65, 85, 0.8);
+    stroke-width: 4;
+  }
+
+  .dhiw-gauge-arc {
+    fill: none;
+    stroke: $sky-400;
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+
+  .dhiw-gauge-text {
+    font-family: $font-mono;
+    font-size: 9.5px;
+    font-weight: 800;
+    fill: $white;
+  }
+
+  .dhiw-hit {
+    @include button-reset;
+    position: absolute;
+    border-radius: $radius-xl;
+    border: 1px solid transparent;
+    transition: $transition-fast;
+    cursor: pointer;
+
+    &:hover, &.selected {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    &.heat:hover, &.heat.selected {
+      border-color: rgba(251, 146, 60, 0.6);
+      background: rgba(251, 146, 60, 0.1);
+    }
+  }
+
+  .dhiw-canvas-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    .dhiw-label {
+      position: absolute;
+      font-family: $font-mono;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: $slate-300;
+      background: rgba(2, 6, 23, 0.75);
+      padding: 0.2rem 0.55rem;
+      border-radius: $radius-sm;
+      border: 1px solid $slate-800;
+      white-space: nowrap;
+    }
+
+    .vessel-label { left: 12.6%; top: 16%; }
+    .output-label { left: 64%; top: 16%; }
+    .heat-label { left: 16%; top: 91%; }
+  }
+
+  .dhiw-canvas-footer {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    font-family: $font-mono;
+    color: $slate-500;
+    border-top: 1px solid rgba(30, 41, 59, 0.8);
+    padding-top: 0.75rem;
+    pointer-events: none;
+
+    .status-active {
+      color: $sky-400;
+      font-weight: 600;
+    }
+  }
+
+  /* ---- Inspector ---- */
+  .dhiw-inspector {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: $radius-2xl;
+    border: 1px solid $slate-800;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .dhiw-inspector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-family: $font-mono;
+    color: $slate-400;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid $slate-800;
+
+    .dhiw-inspector-tag {
+      color: $sky-400;
+      font-weight: 800;
+    }
+
+    .dhiw-node-badge {
+      background: #082f49;
+      color: $sky-300;
+      padding: 0.2rem 0.5rem;
+      border-radius: $radius-sm;
+      border: 1px solid #0369a1;
+      font-weight: 800;
+    }
+  }
+
+  .dhiw-inspector-body {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    .dhiw-inspector-title {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: $white;
+      line-height: 1.25;
+    }
+
+    .dhiw-inspector-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(14, 165, 233, 0.1);
+      color: $sky-300;
+      font-family: $font-mono;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: $radius-md;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      align-self: flex-start;
+    }
+
+    .dhiw-inspector-desc {
+      font-size: 0.75rem;
+      color: $slate-300;
+      line-height: 1.6;
+      background: rgba(2, 6, 23, 0.6);
+      padding: 0.75rem;
+      border-radius: $radius-xl;
+      border: 1px solid $slate-800;
+    }
+  }
+
+  .dhiw-inspector-footer {
+    padding-top: 0.85rem;
+    border-top: 1px solid $slate-800;
+    font-size: 0.6875rem;
+    font-family: $font-mono;
+    color: $slate-400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .verified-tag {
+      color: $emerald-400;
+    }
+  }
+
+  /* ---- Process steps strip ---- */
+  .dhiw-steps-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    position: relative;
+    z-index: 10;
+    margin-bottom: 1.5rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .dhiw-step-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: $radius-xl;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: $transition-fast;
+
+      &:hover {
+        border-color: rgba(56, 189, 248, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .dhiw-step-code {
+        font-family: $font-mono;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        color: $sky-400;
+      }
+
+      .dhiw-step-title {
+        font-size: 0.9375rem;
+        font-weight: 800;
+        color: $white;
+        margin: 0;
+      }
+
+      .dhiw-step-desc {
+        font-size: 0.75rem;
+        color: $slate-400;
+        line-height: 1.55;
+        margin: 0;
+      }
+    }
+  }
+
+  /* ---- Flow banner ---- */
+  .dhiw-flow-banner {
+    background: rgba(8, 47, 73, 0.6);
+    border: 1px solid rgba(3, 105, 161, 0.6);
+    border-radius: $radius-xl;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 10;
+
+    .dhiw-flow-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: $radius-lg;
+      background: rgba(14, 165, 233, 0.2);
+      color: $sky-400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dhiw-flow-text-group {
+      font-size: 0.75rem;
+
+      .dhiw-flow-title {
+        font-weight: 700;
+        color: $sky-200;
+        display: block;
+      }
+
+      .dhiw-flow-sequence {
+        color: $sky-300;
+        font-family: $font-mono;
+        font-size: 0.6875rem;
+      }
+    }
+  }
+}
+
+/* ---- Keyframes ---- */
+@keyframes dhiw-steam-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.2; }
+  100% { transform: translateY(-14px); opacity: 0; }
+}
+
+@keyframes dhiw-ripple-shimmer {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.015); }
+}
+
+@keyframes dhiw-heat-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+
+@keyframes dhiw-drip-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  55% { transform: translateY(80px); opacity: 1; }
+  56% { opacity: 0; }
+  100% { transform: translateY(80px); opacity: 0; }
+}
+
+@keyframes dhiw-ripple-expand {
+  0% { r: 0; opacity: 0; }
+  55% { opacity: 0; }
+  60% { r: 0; opacity: 0.7; }
+  100% { r: 14; opacity: 0; }
+}
