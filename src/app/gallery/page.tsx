@@ -12,10 +12,8 @@ const PRODUCT_CATEGORY_MAP: Record<string, string> = {
   'cloths-dryer': 'Cloths Dryer',
   'envac-storex': 'Envac Storex',
   'alms': 'ALMS',
-  'mbbs': 'MBBS',
   'fabrications': 'Custom Fabrication',
-  'custom-fabrication': 'Custom Fabrication',
-  'energy-efficiency': 'All'
+  'custom-fabrication': 'Custom Fabrication'
 };
 
 const CATEGORIES = [
@@ -26,7 +24,6 @@ const CATEGORIES = [
   'Cloths Dryer',
   'Envac Storex',
   'ALMS',
-  'MBBS',
   'Custom Fabrication'
 ];
 

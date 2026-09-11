@@ -3,9 +3,9 @@ import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 
 export const metadata = {
-  title: 'Enchill Nigeria | Innovative Energy Efficiency Technologies for Africa',
+  title: 'Enchill Nigeria | Innovative Energy Technologies for Africa',
   description: 'Reducing Energy Consumption. Lowering Costs. Building a Sustainable Future.',
-  keywords: 'Thermal Water Heaters, Storex BESS, ALMS, MBBS, Energy Efficiency Africa'
+  keywords: 'Thermal Water Heaters, Storex BESS, ALMS, Clean Energy Technologies Africa'
 };
 
 interface RootLayoutProps {

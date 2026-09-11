@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({}) => {
               </span>
             </Link>
             <p className="footer-brand-desc">
-              Pioneering local innovations in thermal energy, smart load management (ALMS), multi-bank systems (MBBS), and clean storage.
+              Pioneering local innovations in thermal energy, smart load management (ALMS), and clean storage.
             </p>
           </div>
 
@@ -80,11 +80,6 @@ export const Footer: React.FC<FooterProps> = ({}) => {
               <li>
                 <Link href="/solutions/alms" className="footer-nav-btn">
                   Automated Load Management System
-                </Link>
-              </li>
-              <li>
-                <Link href="/solutions/mbbs" className="footer-nav-btn">
-                  Multi-Bank Battery Systems
                 </Link>
               </li>
             </ul>

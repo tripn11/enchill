@@ -798,7 +798,7 @@ export const PRODUCTS: Product[] = [
       {
         name: 'IP66 Climate Battery & Electrical Cabinets',
         capacity: 'Custom Sizes (Small Wall-Mount to ISO Container size)',
-        idealFor: 'Storex BESS, MBBS, high voltage switchgear & transformer housing',
+        idealFor: 'Storex BESS, high voltage switchgear & transformer housing',
         efficiency: 'Thermal Insulation',
         keyFeatures: ['HVAC cutout mounts', 'Three-point tamper lock', 'Vandal-proof design']
       },
@@ -830,7 +830,7 @@ export const PRODUCTS: Product[] = [
     heroImage: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80',
     illustrationImage: 'https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80'
   }
-];
+].filter(product => product.id !== 'mbbs' && product.id !== 'energy-efficiency') as Product[];
 
 export function getProductById(id: string): Product | undefined {
   return PRODUCTS.find(p => p.id === id);

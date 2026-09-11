@@ -1,0 +1,609 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* =========================================================
+   STOREX — HOW IT WORKS (dedicated partial)
+   Self-contained: import this alongside _solutions.scss, e.g.
+     @use 'how-it-works-storex';
+   in your main stylesheet index. Nothing here is shared with
+   any other product's How-It-Works partial.
+========================================================= */
+
+.storex-how-it-works {
+  position: relative;
+  background: $slate-950;
+  border-radius: $radius-2xl;
+  padding: 1.5rem;
+  color: $slate-100;
+  box-shadow: $shadow-xl;
+  border: 1px solid $slate-800;
+  overflow: hidden;
+
+  @media (min-width: 768px) {
+    padding: 2rem;
+  }
+
+  .stx-bg-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    pointer-events: none;
+    background-image: radial-gradient(#38bdf8 1px, transparent 1px),
+      linear-gradient(to right, #1e293b 1px, transparent 1px),
+      linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+    background-size: 24px 24px, 48px 48px, 48px 48px;
+  }
+
+  /* ---- Header ---- */
+  .stx-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .stx-title-group {
+    .stx-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $sky-400;
+      font-family: $font-mono;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .stx-live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: $radius-full;
+      background: $emerald-400;
+      box-shadow: 0 0 8px $emerald-400;
+    }
+
+    .stx-title {
+      font-family: $font-display;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: $white;
+      letter-spacing: -0.01em;
+
+      @media (min-width: 768px) {
+        font-size: 1.5rem;
+      }
+    }
+
+    .stx-subtitle {
+      font-size: 0.75rem;
+      color: $slate-400;
+      margin-top: 0.25rem;
+      max-width: 480px;
+    }
+  }
+
+  .stx-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(51, 65, 85, 0.8);
+    border-radius: $radius-xl;
+    padding: 0.35rem;
+    align-self: flex-start;
+
+    @media (min-width: 768px) {
+      align-self: auto;
+    }
+
+    .stx-toggle-btn {
+      @include button-reset;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: $radius-lg;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: $transition-fast;
+
+      &.active {
+        background: $sky-500;
+        color: $slate-950;
+        box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+      }
+
+      &.paused {
+        background: $slate-800;
+        color: $slate-300;
+
+        &:hover {
+          background: $slate-700;
+          color: $white;
+        }
+      }
+    }
+
+    .stx-reset-btn {
+      @include button-reset;
+      padding: 0.4rem;
+      border-radius: $radius-lg;
+      color: $slate-400;
+      transition: $transition-fast;
+
+      &:hover {
+        background: $slate-800;
+        color: $white;
+      }
+    }
+  }
+
+  /* ---- Spec badge row ---- */
+  .stx-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    position: relative;
+    z-index: 10;
+
+    .stx-badge {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: $radius-lg;
+      padding: 0.55rem 0.9rem;
+
+      .stx-badge-value {
+        font-family: $font-mono;
+        font-size: 0.9375rem;
+        font-weight: 800;
+        color: $sky-300;
+      }
+
+      .stx-badge-label {
+        font-size: 0.625rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: $slate-500;
+        font-weight: 700;
+      }
+    }
+  }
+
+  /* ---- Stage grid: canvas + inspector ---- */
+  .stx-stage-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1.8fr 1fr;
+    }
+  }
+
+  .stx-canvas {
+    position: relative;
+    min-height: 340px;
+    border-radius: $radius-2xl;
+    background: radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.08), transparent 60%), rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(30, 41, 59, 0.9);
+    overflow: hidden;
+    padding-bottom: 2.5rem;
+  }
+
+  .stx-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .stx-sun-halo {
+    animation: stx-sun-pulse 3s ease-in-out infinite;
+  }
+
+  .stx-sun-core {
+    fill: #451a03;
+    stroke: #fbbf24;
+    stroke-width: 2;
+  }
+
+  .stx-sun-ray {
+    stroke: #fbbf24;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    opacity: 0.75;
+  }
+
+  .stx-panel-body {
+    fill: #0c1a2e;
+    stroke: rgba(56, 189, 248, 0.6);
+    stroke-width: 1.5;
+  }
+
+  .stx-panel-grid {
+    stroke: rgba(56, 189, 248, 0.35);
+    stroke-width: 1;
+  }
+
+  .stx-energy-path {
+    fill: none;
+    stroke: rgba(251, 191, 36, 0.35);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+  }
+
+  .stx-energy-particle {
+    fill: #fbbf24;
+    filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.8));
+  }
+
+  .stx-tank-outline {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.55);
+    stroke-width: 2;
+  }
+
+  .stx-ice-crack {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-width: 1.25;
+
+    &.dim {
+      opacity: 0.5;
+    }
+  }
+
+  .stx-water-path {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 4 5;
+
+    &.out {
+      stroke: rgba(125, 211, 252, 0.55);
+    }
+
+    &.return {
+      stroke: rgba(148, 163, 184, 0.35);
+    }
+  }
+
+  .stx-water-particle {
+    &.cold {
+      fill: #7dd3fc;
+      filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.8));
+    }
+
+    &.warm {
+      fill: #94a3b8;
+      opacity: 0.7;
+    }
+  }
+
+  .stx-house-box {
+    stroke: rgba(56, 189, 248, 0.35);
+    stroke-width: 1.5;
+  }
+
+  .stx-house-roof {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.55);
+    stroke-width: 2;
+  }
+
+  .stx-house-breeze {
+    fill: none;
+    stroke: #7dd3fc;
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.5;
+    transform-box: fill-box;
+    transform-origin: center;
+
+    &.b1 { animation: stx-breeze-drift 3.4s ease-in-out infinite; }
+    &.b2 { animation: stx-breeze-drift 3.4s ease-in-out infinite 0.8s; opacity: 0.35; }
+  }
+
+  .stx-hit {
+    @include button-reset;
+    position: absolute;
+    border-radius: $radius-xl;
+    border: 1px solid transparent;
+    transition: $transition-fast;
+    cursor: pointer;
+
+    &:hover, &.selected {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    &.energy:hover, &.energy.selected {
+      border-color: rgba(251, 191, 36, 0.6);
+      background: rgba(251, 191, 36, 0.1);
+    }
+  }
+
+  .stx-canvas-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    .stx-label {
+      position: absolute;
+      font-family: $font-mono;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: $slate-300;
+      background: rgba(2, 6, 23, 0.75);
+      padding: 0.2rem 0.55rem;
+      border-radius: $radius-sm;
+      border: 1px solid $slate-800;
+      white-space: nowrap;
+    }
+
+    .energy-label { left: 7%; top: 18%; }
+    .tank-label { left: 42.6%; top: 30%; }
+    .house-label { left: 79.7%; top: 27%; }
+  }
+
+  .stx-alt-sources {
+    position: absolute;
+    left: 1.5rem;
+    bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: $font-mono;
+    font-size: 0.625rem;
+    color: $slate-500;
+
+    .stx-alt-caption {
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .stx-alt-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: $radius-sm;
+      background: rgba(51, 65, 85, 0.6);
+      border: 1px solid rgba(71, 85, 105, 0.6);
+      color: $slate-300;
+    }
+  }
+
+  .stx-canvas-footer {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    font-family: $font-mono;
+    color: $slate-500;
+    border-top: 1px solid rgba(30, 41, 59, 0.8);
+    padding-top: 0.75rem;
+    pointer-events: none;
+
+    .status-active {
+      color: $sky-400;
+      font-weight: 600;
+    }
+  }
+
+  /* ---- Inspector ---- */
+  .stx-inspector {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: $radius-2xl;
+    border: 1px solid $slate-800;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .stx-inspector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-family: $font-mono;
+    color: $slate-400;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid $slate-800;
+
+    .stx-inspector-tag {
+      color: $sky-400;
+      font-weight: 800;
+    }
+
+    .stx-node-badge {
+      background: #082f49;
+      color: $sky-300;
+      padding: 0.2rem 0.5rem;
+      border-radius: $radius-sm;
+      border: 1px solid #0369a1;
+      font-weight: 800;
+    }
+  }
+
+  .stx-inspector-body {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    .stx-inspector-title {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: $white;
+      line-height: 1.25;
+    }
+
+    .stx-inspector-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(14, 165, 233, 0.1);
+      color: $sky-300;
+      font-family: $font-mono;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: $radius-md;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      align-self: flex-start;
+    }
+
+    .stx-inspector-desc {
+      font-size: 0.75rem;
+      color: $slate-300;
+      line-height: 1.6;
+      background: rgba(2, 6, 23, 0.6);
+      padding: 0.75rem;
+      border-radius: $radius-xl;
+      border: 1px solid $slate-800;
+    }
+  }
+
+  .stx-inspector-footer {
+    padding-top: 0.85rem;
+    border-top: 1px solid $slate-800;
+    font-size: 0.6875rem;
+    font-family: $font-mono;
+    color: $slate-400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .verified-tag {
+      color: $emerald-400;
+    }
+  }
+
+  /* ---- Process steps strip ---- */
+  .stx-steps-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    position: relative;
+    z-index: 10;
+    margin-bottom: 1.5rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stx-step-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: $radius-xl;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: $transition-fast;
+
+      &:hover {
+        border-color: rgba(56, 189, 248, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .stx-step-code {
+        font-family: $font-mono;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        color: $sky-400;
+      }
+
+      .stx-step-title {
+        font-size: 0.9375rem;
+        font-weight: 800;
+        color: $white;
+        margin: 0;
+      }
+
+      .stx-step-desc {
+        font-size: 0.75rem;
+        color: $slate-400;
+        line-height: 1.55;
+        margin: 0;
+      }
+    }
+  }
+
+  /* ---- Flow banner ---- */
+  .stx-flow-banner {
+    background: rgba(8, 47, 73, 0.6);
+    border: 1px solid rgba(3, 105, 161, 0.6);
+    border-radius: $radius-xl;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 10;
+
+    .stx-flow-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: $radius-lg;
+      background: rgba(14, 165, 233, 0.2);
+      color: $sky-400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stx-flow-text-group {
+      font-size: 0.75rem;
+
+      .stx-flow-title {
+        font-weight: 700;
+        color: $sky-200;
+        display: block;
+      }
+
+      .stx-flow-sequence {
+        color: $sky-300;
+        font-family: $font-mono;
+        font-size: 0.6875rem;
+      }
+    }
+  }
+}
+
+/* ---- Keyframes ---- */
+@keyframes stx-sun-pulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+
+@keyframes stx-breeze-drift {
+  0%, 100% { transform: translateX(0); opacity: 0.5; }
+  50% { transform: translateX(6px); opacity: 0.25; }
+}

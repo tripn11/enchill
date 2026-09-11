@@ -1,0 +1,607 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* =========================================================
+   NATURE BREEZE — HOW IT WORKS (dedicated partial)
+   Self-contained: import this alongside _solutions.scss, e.g.
+     @use 'how-it-works-nature-breeze';
+   in your main stylesheet index. Nothing here is shared with
+   any other product's How-It-Works partial.
+========================================================= */
+
+.nature-breeze-how-it-works {
+  position: relative;
+  background: $slate-950;
+  border-radius: $radius-2xl;
+  padding: 1.5rem;
+  color: $slate-100;
+  box-shadow: $shadow-xl;
+  border: 1px solid $slate-800;
+  overflow: hidden;
+
+  @media (min-width: 768px) {
+    padding: 2rem;
+  }
+
+  .nbhiw-bg-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    pointer-events: none;
+    background-image: radial-gradient(#38bdf8 1px, transparent 1px),
+      linear-gradient(to right, #1e293b 1px, transparent 1px),
+      linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+    background-size: 24px 24px, 48px 48px, 48px 48px;
+  }
+
+  /* ---- Header ---- */
+  .nbhiw-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .nbhiw-title-group {
+    .nbhiw-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $sky-400;
+      font-family: $font-mono;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .nbhiw-live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: $radius-full;
+      background: $emerald-400;
+      box-shadow: 0 0 8px $emerald-400;
+    }
+
+    .nbhiw-title {
+      font-family: $font-display;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: $white;
+      letter-spacing: -0.01em;
+
+      @media (min-width: 768px) {
+        font-size: 1.5rem;
+      }
+    }
+
+    .nbhiw-subtitle {
+      font-size: 0.75rem;
+      color: $slate-400;
+      margin-top: 0.25rem;
+      max-width: 480px;
+    }
+  }
+
+  .nbhiw-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(51, 65, 85, 0.8);
+    border-radius: $radius-xl;
+    padding: 0.35rem;
+    align-self: flex-start;
+
+    @media (min-width: 768px) {
+      align-self: auto;
+    }
+
+    .nbhiw-toggle-btn {
+      @include button-reset;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: $radius-lg;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: $transition-fast;
+
+      &.active {
+        background: $sky-500;
+        color: $slate-950;
+        box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+      }
+
+      &.paused {
+        background: $slate-800;
+        color: $slate-300;
+
+        &:hover {
+          background: $slate-700;
+          color: $white;
+        }
+      }
+    }
+
+    .nbhiw-reset-btn {
+      @include button-reset;
+      padding: 0.4rem;
+      border-radius: $radius-lg;
+      color: $slate-400;
+      transition: $transition-fast;
+
+      &:hover {
+        background: $slate-800;
+        color: $white;
+      }
+    }
+  }
+
+  /* ---- Spec badge row ---- */
+  .nbhiw-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    position: relative;
+    z-index: 10;
+
+    .nbhiw-badge {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: $radius-lg;
+      padding: 0.55rem 0.9rem;
+
+      .nbhiw-badge-value {
+        font-family: $font-mono;
+        font-size: 0.9375rem;
+        font-weight: 800;
+        color: $sky-300;
+      }
+
+      .nbhiw-badge-label {
+        font-size: 0.625rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: $slate-500;
+        font-weight: 700;
+      }
+    }
+  }
+
+  /* ---- Stage grid: canvas + inspector ---- */
+  .nbhiw-stage-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1.8fr 1fr;
+    }
+  }
+
+  .nbhiw-canvas {
+    position: relative;
+    min-height: 340px;
+    border-radius: $radius-2xl;
+    background: radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.08), transparent 60%), rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(30, 41, 59, 0.9);
+    overflow: hidden;
+    padding-bottom: 2.5rem;
+  }
+
+  .nbhiw-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .nbhiw-intake-box {
+    fill: rgba(148, 163, 184, 0.06);
+    stroke: rgba(148, 163, 184, 0.55);
+    stroke-width: 2;
+  }
+
+  .nbhiw-grille-bar {
+    stroke: rgba(148, 163, 184, 0.45);
+    stroke-width: 2;
+  }
+
+  .nbhiw-filter-box {
+    fill: rgba(56, 189, 248, 0.06);
+    stroke: rgba(56, 189, 248, 0.55);
+    stroke-width: 2;
+  }
+
+  .nbhiw-filter-pleat {
+    fill: none;
+    stroke: rgba(125, 211, 252, 0.5);
+    stroke-width: 1.5;
+  }
+
+  .nbhiw-dust-catch {
+    fill: #fb923c;
+    opacity: 0.65;
+  }
+
+  .nbhiw-flow-path {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.25);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+  }
+
+  .nbhiw-particle {
+    &.dust {
+      fill: #fb923c;
+      filter: drop-shadow(0 0 3px rgba(251, 146, 60, 0.7));
+    }
+
+    &.clean {
+      fill: #7dd3fc;
+      filter: drop-shadow(0 0 4px rgba(125, 211, 252, 0.8));
+    }
+  }
+
+  .nbhiw-fan-ring {
+    fill: rgba(15, 23, 42, 0.9);
+    stroke: rgba(56, 189, 248, 0.6);
+    stroke-width: 2;
+  }
+
+  .nbhiw-fan-blades {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nbhiw-fan-spin 1.6s linear infinite;
+  }
+
+  .nbhiw-fan-blade {
+    fill: $sky-400;
+    opacity: 0.85;
+  }
+
+  .nbhiw-room-box {
+    stroke: rgba(56, 189, 248, 0.35);
+    stroke-width: 1.5;
+  }
+
+  .nbhiw-breeze-line {
+    fill: none;
+    stroke: #7dd3fc;
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.5;
+    transform-box: fill-box;
+    transform-origin: center;
+
+    &.b1 { animation: nbhiw-breeze-drift 3.4s ease-in-out infinite; }
+    &.b2 { animation: nbhiw-breeze-drift 3.4s ease-in-out infinite 0.7s; opacity: 0.4; }
+    &.b3 { animation: nbhiw-breeze-drift 3.4s ease-in-out infinite 1.4s; opacity: 0.3; }
+  }
+
+  .nbhiw-hit {
+    @include button-reset;
+    position: absolute;
+    border-radius: $radius-xl;
+    border: 1px solid transparent;
+    transition: $transition-fast;
+    cursor: pointer;
+
+    &:hover, &.selected {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    &.filter:hover, &.filter.selected {
+      border-color: rgba(125, 211, 252, 0.6);
+      background: rgba(125, 211, 252, 0.1);
+    }
+  }
+
+  .nbhiw-canvas-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    .nbhiw-label {
+      position: absolute;
+      font-family: $font-mono;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: $slate-300;
+      background: rgba(2, 6, 23, 0.75);
+      padding: 0.2rem 0.55rem;
+      border-radius: $radius-sm;
+      border: 1px solid $slate-800;
+      white-space: nowrap;
+    }
+
+    .intake-label { left: 5.7%; top: 30%; }
+    .filter-label { left: 42.9%; top: 24%; }
+    .output-label { left: 80%; top: 20%; }
+  }
+
+  .nbhiw-canvas-footer {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    font-family: $font-mono;
+    color: $slate-500;
+    border-top: 1px solid rgba(30, 41, 59, 0.8);
+    padding-top: 0.75rem;
+    pointer-events: none;
+
+    .status-active {
+      color: $sky-400;
+      font-weight: 600;
+    }
+  }
+
+  /* ---- Inspector ---- */
+  .nbhiw-inspector {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: $radius-2xl;
+    border: 1px solid $slate-800;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .nbhiw-inspector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-family: $font-mono;
+    color: $slate-400;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid $slate-800;
+
+    .nbhiw-inspector-tag {
+      color: $sky-400;
+      font-weight: 800;
+    }
+
+    .nbhiw-node-badge {
+      background: #082f49;
+      color: $sky-300;
+      padding: 0.2rem 0.5rem;
+      border-radius: $radius-sm;
+      border: 1px solid #0369a1;
+      font-weight: 800;
+    }
+  }
+
+  .nbhiw-inspector-body {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    .nbhiw-inspector-title {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: $white;
+      line-height: 1.25;
+    }
+
+    .nbhiw-inspector-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(14, 165, 233, 0.1);
+      color: $sky-300;
+      font-family: $font-mono;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: $radius-md;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      align-self: flex-start;
+    }
+
+    .nbhiw-inspector-desc {
+      font-size: 0.75rem;
+      color: $slate-300;
+      line-height: 1.6;
+      background: rgba(2, 6, 23, 0.6);
+      padding: 0.75rem;
+      border-radius: $radius-xl;
+      border: 1px solid $slate-800;
+    }
+  }
+
+  .nbhiw-inspector-footer {
+    padding-top: 0.85rem;
+    border-top: 1px solid $slate-800;
+    font-size: 0.6875rem;
+    font-family: $font-mono;
+    color: $slate-400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .verified-tag {
+      color: $emerald-400;
+    }
+  }
+
+  /* ---- Impact gauge row ---- */
+  .nbhiw-gauge-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(51, 65, 85, 0.7);
+    border-radius: $radius-xl;
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 10;
+
+    .nbhiw-gauge-track {
+      fill: none;
+      stroke: rgba(51, 65, 85, 0.8);
+      stroke-width: 5;
+    }
+
+    .nbhiw-gauge-arc {
+      fill: none;
+      stroke: $sky-400;
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+
+    .nbhiw-gauge-text {
+      font-family: $font-mono;
+      font-size: 12px;
+      font-weight: 800;
+      fill: $white;
+    }
+
+    .nbhiw-gauge-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+
+      .nbhiw-gauge-title {
+        font-size: 0.8125rem;
+        font-weight: 800;
+        color: $white;
+      }
+
+      .nbhiw-gauge-desc {
+        font-size: 0.6875rem;
+        color: $slate-400;
+      }
+    }
+  }
+
+  /* ---- Process steps strip ---- */
+  .nbhiw-steps-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    position: relative;
+    z-index: 10;
+    margin-bottom: 1.5rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nbhiw-step-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: $radius-xl;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: $transition-fast;
+
+      &:hover {
+        border-color: rgba(56, 189, 248, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .nbhiw-step-code {
+        font-family: $font-mono;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        color: $sky-400;
+      }
+
+      .nbhiw-step-title {
+        font-size: 0.9375rem;
+        font-weight: 800;
+        color: $white;
+        margin: 0;
+      }
+
+      .nbhiw-step-desc {
+        font-size: 0.75rem;
+        color: $slate-400;
+        line-height: 1.55;
+        margin: 0;
+      }
+    }
+  }
+
+  /* ---- Flow banner ---- */
+  .nbhiw-flow-banner {
+    background: rgba(8, 47, 73, 0.6);
+    border: 1px solid rgba(3, 105, 161, 0.6);
+    border-radius: $radius-xl;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 10;
+
+    .nbhiw-flow-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: $radius-lg;
+      background: rgba(14, 165, 233, 0.2);
+      color: $sky-400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nbhiw-flow-text-group {
+      font-size: 0.75rem;
+
+      .nbhiw-flow-title {
+        font-weight: 700;
+        color: $sky-200;
+        display: block;
+      }
+
+      .nbhiw-flow-sequence {
+        color: $sky-300;
+        font-family: $font-mono;
+        font-size: 0.6875rem;
+      }
+    }
+  }
+}
+
+/* ---- Keyframes ---- */
+@keyframes nbhiw-fan-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nbhiw-breeze-drift {
+  0%, 100% { transform: translateX(0); opacity: 0.5; }
+  50% { transform: translateX(6px); opacity: 0.25; }
+}

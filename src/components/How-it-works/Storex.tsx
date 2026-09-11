@@ -1,55 +1,64 @@
 import { useEffect, useRef, useState } from 'react';
-import { FaBolt, FaPlay, FaPause, FaArrowRotateLeft, FaArrowRight } from 'react-icons/fa6';
-import { ICONS, type IconKey } from './Icons';
-import { processPath } from './Geometry';
+import { FaSun, FaPlug, FaGasPump, FaWind, FaSnowflake, FaHouse, FaPlay, FaPause, FaArrowRotateLeft } from 'react-icons/fa6';
 
 /**
- * Envac Storex — a left-to-right process row (energy in, ice made, cooling
- * stored, cooling distributed). Storex's own steps and copy live here;
- * changing them never touches ALMS, MBBS, or Energy Efficiency.
+ * Envac Storex — solar (or grid / generator / wind) power freezes water
+ * into an insulated ice tank; cold water is then circulated to cool the
+ * house all day at a fraction of conventional AC energy use.
+ *
+ * Fully self-contained: no shared geometry/icon helpers, no shared
+ * styling. Partial: _how-it-works-storex.scss
  */
 
-interface Step {
-  id: string;
-  label: string;
-  code: string;
-  icon: IconKey;
-  desc: string;
-}
+type NodeId = 'energy' | 'tank' | 'house';
 
-const STEPS: Step[] = [
+const CONTENT: Record<NodeId, { label: string; desc: string }> = {
+  energy: {
+    label: 'Solar-Powered Freezing',
+    desc: 'Solar panels — or grid, generator, or wind power when needed — supply the energy used to actively freeze water inside the storage tank.',
+  },
+  tank: {
+    label: 'Ice / Chilled Water Tank',
+    desc: 'That energy freezes water into ice inside an insulated tank, banking cooling energy for later instead of storing it in an expensive, short-lived chemical battery.',
+  },
+  house: {
+    label: 'Cold Water Circulation',
+    desc: 'Cold water is continuously circulated from the tank to cool the house throughout the day, using a fraction of the energy a conventional air conditioner would need.',
+  },
+};
+
+const ALT_SOURCES = [
+  { id: 'grid', label: 'Grid', icon: FaPlug },
+  { id: 'generator', label: 'Generator', icon: FaGasPump },
+  { id: 'wind', label: 'Wind', icon: FaWind },
+];
+
+const SPEC_BADGES = [
+  { label: 'Storage Capacity', value: '1,000L – 3,000L' },
+  { label: 'Primary Source', value: 'Solar' },
+  { label: 'Storage Medium', value: 'Ice & Chilled Water' },
+];
+
+const PROCESS_STEPS = [
   {
-    id: 'energy',
-    label: 'Available Energy',
-    code: 'INPUT',
-    icon: 'bolt',
-    desc: 'Solar, grid, generator, or wind energy powers the cooling cycle when energy is available or affordable.',
+    code: '01',
+    title: 'Freeze',
+    desc: 'Solar power — or grid, generator, or wind power when needed — actively freezes water into ice inside the storage tank.',
   },
   {
-    id: 'make-ice',
-    label: 'Make Ice',
-    code: 'CHARGE',
-    icon: 'snowflake',
-    desc: 'The system uses that energy to produce chilled water or ice for thermal storage.',
+    code: '02',
+    title: 'Store',
+    desc: 'Cooling energy is banked as ice or chilled water inside an insulated tank, ready whenever it\u2019s needed.',
   },
   {
-    id: 'store-cooling',
-    label: 'Store Cooling',
-    code: 'STOREX',
-    icon: 'tank',
-    desc: 'Cooling energy is stored in water as ice inside the insulated Storex tank.',
-  },
-  {
-    id: 'distribute',
-    label: 'Distribute Cool Water',
-    code: 'COOLING',
-    icon: 'wind',
-    desc: 'Cool water is circulated to indoor units and rooms, reducing the need for continuous compressor operation.',
+    code: '03',
+    title: 'Circulate',
+    desc: 'Cold water is continuously circulated to cool the house throughout the day at a fraction of normal cooling energy use.',
   },
 ];
 
 export default function StorexHowItWorks() {
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeNode, setActiveNode] = useState<NodeId | null>(null);
   const [playing, setPlaying] = useState(true);
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -64,26 +73,25 @@ export default function StorexHowItWorks() {
     }
   }, [playing]);
 
-  const activeStep = STEPS.find((s) => s.id === activeId) || null;
-
   return (
-    <div className="schematic-wrapper process-schematic-wrapper">
-      <div className="schematic-bg-grid" />
-      <div className="schematic-header">
-        <div className="schematic-title-group">
-          <div className="schematic-eyebrow">
-            <span className="schematic-live-dot" />
-            Live Process
+    <div className="storex-how-it-works">
+      <div className="stx-bg-grid" />
+
+      <div className="stx-header">
+        <div className="stx-title-group">
+          <div className="stx-eyebrow">
+            <span className="stx-live-dot" />
+            Live Apparatus
           </div>
-          <div className="schematic-title">Storex Cooling Cycle Process</div>
-          <div className="schematic-subtitle">
-            Envac Storex stores energy in water as ice, then supplies cool water to indoor units and rooms.
+          <div className="stx-title">Solar Ice-Bank Cooling</div>
+          <div className="stx-subtitle">
+            Solar power freezes water into an insulated ice tank; cold water is then circulated to cool the house all day at very low energy draw.
           </div>
         </div>
-        <div className="schematic-controls">
+        <div className="stx-controls">
           <button
             type="button"
-            className={`schematic-toggle-btn ${playing ? 'active' : 'paused'}`}
+            className={`stx-toggle-btn ${playing ? 'active' : 'paused'}`}
             onClick={() => setPlaying((p) => !p)}
           >
             {playing ? <FaPause size={11} /> : <FaPlay size={11} />}
@@ -91,92 +99,201 @@ export default function StorexHowItWorks() {
           </button>
           <button
             type="button"
-            className="schematic-reset-btn"
-            onClick={() => setActiveId(null)}
-            aria-label="Show complete process"
-            title="Show complete process"
+            className="stx-reset-btn"
+            onClick={() => setActiveNode(null)}
+            aria-label="Show overview"
+            title="Show overview"
           >
             <FaArrowRotateLeft size={12} />
           </button>
         </div>
       </div>
 
-      <div className="process-stage-grid">
-        <div className="process-canvas-box">
-          <svg ref={svgRef} className="process-svg-lines" viewBox="0 0 700 400" preserveAspectRatio="none" aria-hidden="true">
-            {STEPS.slice(0, -1).map((step, index) => (
-              <g key={step.id}>
-                <path id={`storex-path-${step.id}`} d={processPath(index, STEPS.length)} className="process-flow-line" />
-                {[0, 0.5].map((offset) => (
-                  <circle key={offset} r="4" className={`process-flow-particle ${playing ? '' : 'paused'}`}>
-                    <animateMotion dur="2.8s" begin={`${offset * -2.8}s`} repeatCount="indefinite">
-                      <mpath href={`#storex-path-${step.id}`} />
-                    </animateMotion>
-                  </circle>
-                ))}
-              </g>
+      <div className="stx-badge-row">
+        {SPEC_BADGES.map((b) => (
+          <div key={b.label} className="stx-badge">
+            <span className="stx-badge-value">{b.value}</span>
+            <span className="stx-badge-label">{b.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="stx-stage-grid">
+        <div className="stx-canvas">
+          <svg ref={svgRef} className="stx-svg" viewBox="0 0 700 400" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="stxSunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.55" />
+                <stop offset="100%" stopColor="#fbbf24" stopOpacity="0" />
+              </radialGradient>
+              <linearGradient id="stxTankIce" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#e0f2fe" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.4" />
+              </linearGradient>
+              <linearGradient id="stxHouseTint" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.04" />
+                <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.16" />
+              </linearGradient>
+              <clipPath id="stxTankClip">
+                <rect x="298" y="140" width="100" height="150" rx="14" />
+              </clipPath>
+            </defs>
+
+            {/* ---- Solar panel + sun ---- */}
+            <ellipse cx="110" cy="150" rx="60" ry="60" fill="url(#stxSunGlow)" className="stx-sun-halo" />
+            <circle cx="110" cy="150" r="22" className="stx-sun-core" />
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+              <line
+                key={deg}
+                x1={110 + Math.cos((deg * Math.PI) / 180) * 30}
+                y1={150 + Math.sin((deg * Math.PI) / 180) * 30}
+                x2={110 + Math.cos((deg * Math.PI) / 180) * 40}
+                y2={150 + Math.sin((deg * Math.PI) / 180) * 40}
+                className="stx-sun-ray"
+              />
             ))}
+            <rect x="66" y="238" width="88" height="46" rx="6" className="stx-panel-body" />
+            {[0, 1, 2].map((i) => (
+              <line key={i} x1={66 + (i + 1) * 22} y1="238" x2={66 + (i + 1) * 22} y2="284" className="stx-panel-grid" />
+            ))}
+            <line x1="66" y1="261" x2="154" y2="261" className="stx-panel-grid" />
+
+            {/* Energy pulses from panel into tank */}
+            <path id="stxEnergyPath" d="M154,258 C 220,258 250,220 296,204" className="stx-energy-path" />
+            {[0, 0.4, 0.8].map((offset) => (
+              <circle key={offset} r="4" className="stx-energy-particle">
+                <animateMotion dur="2.6s" begin={`${offset * -2.6}s`} repeatCount="indefinite">
+                  <mpath href="#stxEnergyPath" />
+                </animateMotion>
+              </circle>
+            ))}
+
+            {/* ---- Ice storage tank ---- */}
+            <g clipPath="url(#stxTankClip)">
+              <rect x="298" y="140" width="100" height="150" fill="url(#stxTankIce)" />
+              <path d="M310,180 L322,168 L334,182 L346,166 L358,184 L370,170 L382,186" className="stx-ice-crack" />
+              <path d="M306,220 L320,206 L332,222 L344,204 L356,224 L368,208 L390,226" className="stx-ice-crack dim" />
+            </g>
+            <rect x="298" y="140" width="100" height="150" rx="14" className="stx-tank-outline" />
+            <rect x="306" y="148" width="16" height="134" rx="6" fill="rgba(255,255,255,0.06)" />
+
+            {/* Cold water out to the house (top pipe) */}
+            <path id="stxOutPath" d="M400,190 C 460,190 500,190 556,190" className="stx-water-path out" />
+            {[0, 0.35, 0.7].map((offset) => (
+              <circle key={offset} r="4" className="stx-water-particle cold">
+                <animateMotion dur="2.4s" begin={`${offset * -2.4}s`} repeatCount="indefinite">
+                  <mpath href="#stxOutPath" />
+                </animateMotion>
+              </circle>
+            ))}
+
+            {/* Return loop back to tank (bottom pipe) */}
+            <path id="stxReturnPath" d="M556,250 C 500,250 460,250 400,250" className="stx-water-path return" />
+            {[0, 0.5].map((offset) => (
+              <circle key={offset} r="3.5" className="stx-water-particle warm">
+                <animateMotion dur="2.8s" begin={`${offset * -2.8}s`} repeatCount="indefinite">
+                  <mpath href="#stxReturnPath" />
+                </animateMotion>
+              </circle>
+            ))}
+
+            {/* ---- House ---- */}
+            <rect x="558" y="130" width="100" height="160" rx="10" fill="url(#stxHouseTint)" className="stx-house-box" />
+            <path d="M558,170 L608,130 L658,170" className="stx-house-roof" />
+            <path d="M576,210 Q596,202 616,210 T648,210" className="stx-house-breeze b1" />
+            <path d="M576,240 Q596,232 616,240 T648,240" className="stx-house-breeze b2" />
           </svg>
-          <div className="process-track" aria-label="Storex process steps">
-            {STEPS.map((step, index) => {
-              const Icon = ICONS[step.icon];
-              const selected = activeId === step.id;
+
+          <button
+            type="button"
+            className={`stx-hit energy ${activeNode === 'energy' ? 'selected' : ''}`}
+            style={{ left: '7%', top: '25%', width: '18%', height: '45%' }}
+            onClick={() => setActiveNode(activeNode === 'energy' ? null : 'energy')}
+            aria-label={CONTENT.energy.label}
+          />
+          <button
+            type="button"
+            className={`stx-hit tank ${activeNode === 'tank' ? 'selected' : ''}`}
+            style={{ left: '42.6%', top: '35%', width: '14.3%', height: '37.5%' }}
+            onClick={() => setActiveNode(activeNode === 'tank' ? null : 'tank')}
+            aria-label={CONTENT.tank.label}
+          />
+          <button
+            type="button"
+            className={`stx-hit house ${activeNode === 'house' ? 'selected' : ''}`}
+            style={{ left: '79.7%', top: '32.5%', width: '14.3%', height: '40%' }}
+            onClick={() => setActiveNode(activeNode === 'house' ? null : 'house')}
+            aria-label={CONTENT.house.label}
+          />
+
+          <div className="stx-canvas-labels">
+            <span className="stx-label energy-label">Solar Energy</span>
+            <span className="stx-label tank-label">Ice Tank</span>
+            <span className="stx-label house-label">House Cooling</span>
+          </div>
+
+          <div className="stx-alt-sources">
+            <span className="stx-alt-caption">Also runs on:</span>
+            {ALT_SOURCES.map((s) => {
+              const Icon = s.icon;
               return (
-                <div className="process-step-group" key={step.id}>
-                  <button
-                    type="button"
-                    className={`process-step ${selected ? 'selected' : ''} ${index === 1 ? 'process-step-focus' : ''}`}
-                    onClick={() => setActiveId(selected ? null : step.id)}
-                  >
-                    <span className="process-step-icon">
-                      <Icon size={20} />
-                    </span>
-                    <span className="process-step-code">{step.code}</span>
-                    <span className="process-step-label">{step.label}</span>
-                  </button>
-                  {index < STEPS.length - 1 && (
-                    <span className={`process-arrow ${playing ? 'flowing' : ''}`}>
-                      <FaArrowRight size={13} />
-                    </span>
-                  )}
-                </div>
+                <span key={s.id} className="stx-alt-chip" title={s.label}>
+                  <Icon size={10} />
+                </span>
               );
             })}
           </div>
-          <div className="process-canvas-footer">
-            <span>{STEPS.length} process stages</span>
-            <span className="status-active">● Cooling Available on Demand</span>
+
+          <div className="stx-canvas-footer">
+            <span>Closed-loop water circulation</span>
+            <span className="status-active">● Battery-Free Cooling Storage</span>
           </div>
         </div>
 
-        <div className="schematic-inspector-card">
-          <div className="schematic-inspector-header">
-            <span className="inspector-label">◆ Inspector</span>
-            <span className="node-badge">{activeStep ? activeStep.code : 'ALL'}</span>
+        <div className="stx-inspector">
+          <div className="stx-inspector-header">
+            <span className="stx-inspector-tag">◆ Inspector</span>
+            <span className="stx-node-badge">{activeNode ? activeNode.toUpperCase() : 'ALL'}</span>
           </div>
-          <div className="schematic-inspector-body">
-            <div className="inspector-node-title">{activeStep ? activeStep.label : 'Storex Cooling Cycle'}</div>
-            <span className="schematic-inspector-metric">{activeStep ? 'Cooling stage' : `${STEPS.length}-Stage Process`}</span>
-            <div className="schematic-inspector-desc">
-              {activeStep
-                ? activeStep.desc
-                : 'Envac Storex stores energy in water as ice, then supplies cool water to indoor units and rooms.'}
+          <div className="stx-inspector-body">
+            <div className="stx-inspector-title">
+              {activeNode ? CONTENT[activeNode].label : 'Solar Ice-Bank Cooling'}
+            </div>
+            <span className="stx-inspector-metric">
+              {activeNode === 'tank' ? <FaSnowflake size={10} /> : activeNode === 'house' ? <FaHouse size={10} /> : <FaSun size={10} />}
+              3-Stage Apparatus
+            </span>
+            <div className="stx-inspector-desc">
+              {activeNode
+                ? CONTENT[activeNode].desc
+                : 'Solar power freezes water into an insulated ice tank; cold water is then circulated to cool the house all day at very low energy draw.'}
             </div>
           </div>
-          <div className="schematic-inspector-footer">
+          <div className="stx-inspector-footer">
             <span className="verified-tag">verified flow</span>
-            <span>Cooling Available on Demand</span>
+            <span>Battery-Free Cooling Storage</span>
           </div>
         </div>
       </div>
-      <div className="schematic-flow-banner">
-        <div className="flow-icon-box">
-          <FaBolt size={14} />
+
+      <div className="stx-steps-row">
+        {PROCESS_STEPS.map((step) => (
+          <div key={step.code} className="stx-step-card">
+            <span className="stx-step-code">{step.code}</span>
+            <h4 className="stx-step-title">{step.title}</h4>
+            <p className="stx-step-desc">{step.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="stx-flow-banner">
+        <div className="stx-flow-icon-box">
+          <FaSnowflake size={14} />
         </div>
-        <div className="flow-text-group">
-          <span className="flow-title">Process Sequence</span>
-          <span className="flow-sequence">
-            Available Energy → Ice / Chilled Water Production → Storex Thermal Storage → Cool Water Distribution → Indoor Cooling
+        <div className="stx-flow-text-group">
+          <span className="stx-flow-title">Cooling Sequence</span>
+          <span className="stx-flow-sequence">
+            Solar (or Grid / Generator / Wind) → Water Frozen in Tank → Cold Water Circulated → House Cooled → Warm Return Water Re-Chilled
           </span>
         </div>
       </div>

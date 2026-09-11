@@ -4,7 +4,7 @@ export const COMPANY_INFO = {
   name: 'Enchill Nigeria',
   trademark: 'Enchill®',
   foundedYear: 2017,
-  tagline: 'Innovative Energy Efficiency Technologies for Africa',
+  tagline: 'Innovative Energy Technologies for Africa',
   subtitle: 'Reducing Energy Consumption. Lowering Costs. Building a Sustainable Future.',
   overview:
     'For over 7 years, Enchill Nigeria has researched, developed, and deployed innovative energy-saving technologies designed specifically for African conditions. We help businesses and households drastically reduce electricity and diesel expenditure without sacrificing comfort or productivity.',
@@ -37,13 +37,13 @@ export const COMPANY_INFO = {
       '7+ years of research and product development',
       'Over 230 successful installations',
       'Proven engineering capability',
-      'Multiple proprietary energy-efficiency solutions',
+      'Multiple proprietary energy technologies',
       'Strong technical team supported by established businesses'
     ],
     closing: 'We are now ready to scale.'
   },
   vision:
-    'To lead Africa’s energy-efficiency revolution by delivering accessible, zero-compromise technologies that eliminate energy waste, reduce operating costs, and power sustainable economic growth.',
+    'To lead Africa’s clean-energy revolution by delivering accessible, zero-compromise technologies that reduce operating costs and power sustainable economic growth.',
   mission:
     'To develop practical, robust energy-saving innovations designed specifically for African conditions, empowering households and enterprises to achieve energy reliability and lower costs.',
   headquarters: {
@@ -118,16 +118,4 @@ export const TESTIMONIALS: Testimonial[] = [
     productUsed: 'Water Distiller & Fabrications',
     rating: 4
   },
-  {
-    id: 't4',
-    author: 'Engr. Good Madu',
-    role: 'Chief Technical Officer',
-    company: 'Empty Data Center Ltd',
-    location: 'Tech City, Abuja, Nigeria',
-    image: '',
-    quote:
-      'MBBS isolation is an absolute game-changer for data center battery management. We were able to add new battery packs alongside older banks without cross-charging risks. Pure engineering brilliance.',
-    productUsed: 'Multi-Bank Systems',
-    rating: 5
-  }
 ];

@@ -1,0 +1,656 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+/* =========================================================
+   ALMS — HOW IT WORKS (dedicated partial)
+   Self-contained: import this alongside _solutions.scss, e.g.
+     @use 'how-it-works-alms';
+   in your main stylesheet index. Nothing here is shared with
+   any other product's How-It-Works partial.
+
+   The battery-drain / load-shed cycle is driven by CSS animation
+   timing alone: every animated piece shares the same duration and
+   is phase-shifted with animation-delay, so they stay permanently
+   in sync without any JS driving the cycle.
+========================================================= */
+
+.alms-how-it-works {
+  position: relative;
+  background: $slate-950;
+  border-radius: $radius-2xl;
+  padding: 1.5rem;
+  color: $slate-100;
+  box-shadow: $shadow-xl;
+  border: 1px solid $slate-800;
+  overflow: hidden;
+
+  @media (min-width: 768px) {
+    padding: 2rem;
+  }
+
+  .alms-bg-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    pointer-events: none;
+    background-image: radial-gradient(#38bdf8 1px, transparent 1px),
+      linear-gradient(to right, #1e293b 1px, transparent 1px),
+      linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+    background-size: 24px 24px, 48px 48px, 48px 48px;
+  }
+
+  /* ---- Header ---- */
+  .alms-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .alms-title-group {
+    .alms-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $sky-400;
+      font-family: $font-mono;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .alms-live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: $radius-full;
+      background: $emerald-400;
+      box-shadow: 0 0 8px $emerald-400;
+    }
+
+    .alms-title {
+      font-family: $font-display;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: $white;
+      letter-spacing: -0.01em;
+
+      @media (min-width: 768px) {
+        font-size: 1.5rem;
+      }
+    }
+
+    .alms-subtitle {
+      font-size: 0.75rem;
+      color: $slate-400;
+      margin-top: 0.25rem;
+      max-width: 480px;
+    }
+  }
+
+  .alms-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(51, 65, 85, 0.8);
+    border-radius: $radius-xl;
+    padding: 0.35rem;
+    align-self: flex-start;
+
+    @media (min-width: 768px) {
+      align-self: auto;
+    }
+
+    .alms-toggle-btn {
+      @include button-reset;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: $radius-lg;
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: $transition-fast;
+
+      &.active {
+        background: $sky-500;
+        color: $slate-950;
+        box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+      }
+
+      &.paused {
+        background: $slate-800;
+        color: $slate-300;
+
+        &:hover {
+          background: $slate-700;
+          color: $white;
+        }
+      }
+    }
+
+    .alms-reset-btn {
+      @include button-reset;
+      padding: 0.4rem;
+      border-radius: $radius-lg;
+      color: $slate-400;
+      transition: $transition-fast;
+
+      &:hover {
+        background: $slate-800;
+        color: $white;
+      }
+    }
+  }
+
+  /* ---- Spec badge row ---- */
+  .alms-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    position: relative;
+    z-index: 10;
+
+    .alms-badge {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: $radius-lg;
+      padding: 0.55rem 0.9rem;
+
+      .alms-badge-value {
+        font-family: $font-mono;
+        font-size: 0.9375rem;
+        font-weight: 800;
+        color: $sky-300;
+      }
+
+      .alms-badge-label {
+        font-size: 0.625rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: $slate-500;
+        font-weight: 700;
+      }
+    }
+  }
+
+  /* ---- Stage grid: canvas + inspector ---- */
+  .alms-stage-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+    z-index: 10;
+
+    @media (min-width: 1024px) {
+      grid-template-columns: 1.8fr 1fr;
+    }
+  }
+
+  .alms-canvas {
+    position: relative;
+    min-height: 340px;
+    border-radius: $radius-2xl;
+    background: radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.08), transparent 60%), rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(30, 41, 59, 0.9);
+    overflow: hidden;
+    padding-bottom: 2.5rem;
+  }
+
+  .alms-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .alms-signal-line {
+    fill: none;
+    stroke: rgba(148, 163, 184, 0.3);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 5;
+  }
+
+  .alms-signal-particle {
+    fill: $sky-400;
+    filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.8));
+
+    &.heavy {
+      fill: #fb923c;
+      filter: drop-shadow(0 0 3px rgba(251, 146, 60, 0.7));
+      animation: alms-particle-shed 8s ease-in-out infinite;
+      animation-delay: 0.6s;
+    }
+
+    &.critical {
+      fill: $emerald-400;
+      filter: drop-shadow(0 0 3px rgba(52, 211, 153, 0.8));
+    }
+  }
+
+  /* ---- Battery ---- */
+  .alms-battery {
+    position: absolute;
+    left: 6%;
+    top: 30%;
+    width: 12%;
+    height: 40%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+  }
+
+  .alms-battery-nub {
+    width: 28%;
+    height: 6%;
+    background: rgba(148, 163, 184, 0.55);
+    border-radius: 2px 2px 0 0;
+  }
+
+  .alms-battery-shell {
+    flex: 1;
+    width: 100%;
+    border: 2px solid rgba(148, 163, 184, 0.55);
+    border-radius: $radius-md;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6%;
+    padding: 6%;
+  }
+
+  .alms-batt-segment {
+    flex: 1;
+    border-radius: 2px;
+    background: $emerald-400;
+    animation: alms-batt-seg-fade 8s ease-in-out infinite;
+
+    &.seg-0 { animation-delay: 0s; }
+    &.seg-1 { animation-delay: 0.2s; }
+    &.seg-2 { animation-delay: 0.4s; }
+    &.seg-3 { animation-delay: 0.6s; }
+  }
+
+  /* ---- Controller ---- */
+  .alms-controller {
+    position: absolute;
+    left: 41.4%;
+    top: 36%;
+    width: 14.3%;
+    height: 28%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  .alms-controller-ring {
+    position: absolute;
+    inset: 8%;
+    border-radius: $radius-full;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    animation: alms-controller-pulse 2.4s ease-in-out infinite;
+  }
+
+  .alms-controller-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: $radius-full;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, $slate-900 70%);
+    border: 2px solid rgba(56, 189, 248, 0.6);
+    color: $sky-300;
+  }
+
+  /* ---- Load clusters ---- */
+  .alms-load-cluster {
+    position: absolute;
+    left: 68.6%;
+    width: 25.7%;
+    height: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 5;
+
+    &.heavy { top: 18%; }
+    &.critical { top: 62%; }
+  }
+
+  .alms-load-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-lg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid;
+
+    &.heavy {
+      color: #fdba74;
+      border-color: rgba(251, 146, 60, 0.5);
+      background: rgba(251, 146, 60, 0.08);
+      animation: alms-load-shed 8s ease-in-out infinite;
+      animation-delay: 0.6s;
+    }
+
+    &.critical {
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(52, 211, 153, 0.08);
+      animation: alms-critical-glow 2.6s ease-in-out infinite;
+    }
+  }
+
+  .alms-hit {
+    @include button-reset;
+    position: absolute;
+    border-radius: $radius-xl;
+    border: 1px solid transparent;
+    transition: $transition-fast;
+    cursor: pointer;
+    z-index: 20;
+
+    &:hover, &.selected {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    &.heavy:hover, &.heavy.selected {
+      border-color: rgba(251, 146, 60, 0.6);
+      background: rgba(251, 146, 60, 0.1);
+    }
+
+    &.critical:hover, &.critical.selected {
+      border-color: rgba(52, 211, 153, 0.6);
+      background: rgba(52, 211, 153, 0.1);
+    }
+  }
+
+  .alms-canvas-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    .alms-label {
+      position: absolute;
+      font-family: $font-mono;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: $slate-300;
+      background: rgba(2, 6, 23, 0.75);
+      padding: 0.2rem 0.55rem;
+      border-radius: $radius-sm;
+      border: 1px solid $slate-800;
+      white-space: nowrap;
+    }
+
+    .battery-label { left: 6%; top: 22%; }
+    .controller-label { left: 41.4%; top: 28%; }
+    .heavy-label { left: 68.6%; top: 12%; }
+    .critical-label { left: 68.6%; top: 84%; }
+  }
+
+  .alms-canvas-footer {
+    position: absolute;
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.6875rem;
+    font-family: $font-mono;
+    color: $slate-500;
+    border-top: 1px solid rgba(30, 41, 59, 0.8);
+    padding-top: 0.75rem;
+    pointer-events: none;
+
+    .status-active {
+      color: $sky-400;
+      font-weight: 600;
+    }
+  }
+
+  /* ---- Inspector ---- */
+  .alms-inspector {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: $radius-2xl;
+    border: 1px solid $slate-800;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .alms-inspector-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-family: $font-mono;
+    color: $slate-400;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid $slate-800;
+
+    .alms-inspector-tag {
+      color: $sky-400;
+      font-weight: 800;
+    }
+
+    .alms-node-badge {
+      background: #082f49;
+      color: $sky-300;
+      padding: 0.2rem 0.5rem;
+      border-radius: $radius-sm;
+      border: 1px solid #0369a1;
+      font-weight: 800;
+    }
+  }
+
+  .alms-inspector-body {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    .alms-inspector-title {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: $white;
+      line-height: 1.25;
+    }
+
+    .alms-inspector-metric {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(14, 165, 233, 0.1);
+      color: $sky-300;
+      font-family: $font-mono;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: $radius-md;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      align-self: flex-start;
+    }
+
+    .alms-inspector-desc {
+      font-size: 0.75rem;
+      color: $slate-300;
+      line-height: 1.6;
+      background: rgba(2, 6, 23, 0.6);
+      padding: 0.75rem;
+      border-radius: $radius-xl;
+      border: 1px solid $slate-800;
+    }
+  }
+
+  .alms-inspector-footer {
+    padding-top: 0.85rem;
+    border-top: 1px solid $slate-800;
+    font-size: 0.6875rem;
+    font-family: $font-mono;
+    color: $slate-400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .verified-tag {
+      color: $emerald-400;
+    }
+  }
+
+  /* ---- Process steps strip ---- */
+  .alms-steps-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    position: relative;
+    z-index: 10;
+    margin-bottom: 1.5rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .alms-step-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: $radius-xl;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: $transition-fast;
+
+      &:hover {
+        border-color: rgba(56, 189, 248, 0.5);
+        transform: translateY(-2px);
+      }
+
+      .alms-step-code {
+        font-family: $font-mono;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        color: $sky-400;
+      }
+
+      .alms-step-title {
+        font-size: 0.9375rem;
+        font-weight: 800;
+        color: $white;
+        margin: 0;
+      }
+
+      .alms-step-desc {
+        font-size: 0.75rem;
+        color: $slate-400;
+        line-height: 1.55;
+        margin: 0;
+      }
+    }
+  }
+
+  /* ---- Flow banner ---- */
+  .alms-flow-banner {
+    background: rgba(8, 47, 73, 0.6);
+    border: 1px solid rgba(3, 105, 161, 0.6);
+    border-radius: $radius-xl;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 10;
+
+    .alms-flow-icon-box {
+      width: 32px;
+      height: 32px;
+      border-radius: $radius-lg;
+      background: rgba(14, 165, 233, 0.2);
+      color: $sky-400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .alms-flow-text-group {
+      font-size: 0.75rem;
+
+      .alms-flow-title {
+        font-weight: 700;
+        color: $sky-200;
+        display: block;
+      }
+
+      .alms-flow-sequence {
+        color: $sky-300;
+        font-family: $font-mono;
+        font-size: 0.6875rem;
+      }
+    }
+  }
+
+  /* ---- Pause state: freeze every timed animation together ---- */
+  &.is-paused {
+    .alms-batt-segment,
+    .alms-load-icon.heavy,
+    .alms-load-icon.critical,
+    .alms-signal-particle.heavy,
+    .alms-controller-ring {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* ---- Keyframes ---- */
+@keyframes alms-batt-seg-fade {
+  0%, 25% { opacity: 1; }
+  33% { opacity: 0.15; }
+  95% { opacity: 0.15; }
+  100% { opacity: 1; }
+}
+
+@keyframes alms-load-shed {
+  0%, 30% { opacity: 1; filter: grayscale(0); }
+  38% { opacity: 0.35; filter: grayscale(1); }
+  95% { opacity: 0.35; filter: grayscale(1); }
+  100% { opacity: 1; filter: grayscale(0); }
+}
+
+@keyframes alms-particle-shed {
+  0%, 30% { opacity: 1; }
+  38%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes alms-critical-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(52, 211, 153, 0); }
+  50% { box-shadow: 0 0 10px rgba(52, 211, 153, 0.5); }
+}
+
+@keyframes alms-controller-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.12); opacity: 0.3; }
+}

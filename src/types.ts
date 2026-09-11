@@ -7,8 +7,6 @@ export type ProductId =
   | 'cloths-dryer'
   | 'envac-storex'
   | 'alms'
-  | 'mbbs'
-  | 'energy-efficiency'
   | 'fabrications';
 
 export interface ProductVariation {
