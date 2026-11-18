@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from '../lib/navigation';
+import Link from 'next/link';
 import { FaArrowLeft as ArrowLeft, FaCompass as Compass } from 'react-icons/fa6';
 
 export default function NotFound() {

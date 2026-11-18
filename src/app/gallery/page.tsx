@@ -1,9 +1,11 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
 import { GALLERY_ITEMS } from '../../data/gallery';
 import { LightboxModal } from '../../components/LightboxModal';
 import { FaImages as Images, FaLocationDot as MapPin } from 'react-icons/fa6';
 import { motion } from 'motion/react';
-import { useSearchParams } from '../../lib/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 const PRODUCT_CATEGORY_MAP: Record<string, string> = {
   'nature-breeze': 'Nature Breeze',
@@ -28,6 +30,8 @@ const CATEGORIES = [
 ];
 
 export default function GalleryPage() {
+  const router = useRouter();
+  const pathname = usePathname();
   const searchParams = useSearchParams();
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeLightboxIdx, setActiveLightboxIdx] = useState<number | null>(null);
@@ -38,9 +42,6 @@ export default function GalleryPage() {
       let productParam = '';
       if (searchParams) {
         productParam = searchParams.get('product') || searchParams.get('category') || '';
-      } else if (typeof window !== 'undefined') {
-        const params = new URLSearchParams(window.location.search);
-        productParam = params.get('product') || params.get('category') || '';
       }
 
       if (productParam) {
@@ -62,22 +63,21 @@ export default function GalleryPage() {
 
   const handleCategorySelect = (category: string) => {
     setSelectedCategory(category);
-    if (typeof window !== 'undefined') {
-      const url = new URL(window.location.href);
-      if (category === 'All') {
-        url.searchParams.delete('product');
-        url.searchParams.delete('category');
+    const params = new URLSearchParams(searchParams.toString());
+    if (category === 'All') {
+      params.delete('product');
+      params.delete('category');
+    } else {
+      // Find matching product id or set category
+      const entry = Object.entries(PRODUCT_CATEGORY_MAP).find(([, val]) => val.toLowerCase() === category.toLowerCase());
+      if (entry) {
+        params.set('product', entry[0]);
       } else {
-        // Find matching product id or set category
-        const entry = Object.entries(PRODUCT_CATEGORY_MAP).find(([, val]) => val.toLowerCase() === category.toLowerCase());
-        if (entry) {
-          url.searchParams.set('product', entry[0]);
-        } else {
-          url.searchParams.set('category', category);
-        }
+        params.set('category', category);
       }
-      window.history.replaceState({}, '', url.pathname + (url.search ? url.search : ''));
     }
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
   const filteredItems = selectedCategory === 'All'

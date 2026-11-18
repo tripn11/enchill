@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { PRODUCTS } from '../../data/products';
 import { COMPANY_INFO } from '../../data/company';

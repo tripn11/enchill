@@ -1,3 +1,5 @@
+'use client';
+
 import { COMPANY_INFO, TESTIMONIALS } from '../../data/company';
 import {
   FaArrowRight as ArrowRight,
@@ -11,7 +13,7 @@ import {
   FaAward as Award
 } from 'react-icons/fa6';
 import { motion } from 'motion/react';
-import { Link } from '../../lib/navigation';
+import Link from 'next/link';
 
 export default function AboutPage() {
   // 1. The Problems We Identified & Are Solving
@@ -236,12 +238,18 @@ export default function AboutPage() {
                 </p>
 
                 <div className="testimonial-user-row">
-                  <img
-                    src={t.image}
-                    alt={t.author}
-                    className="user-avatar"
-                    referrerPolicy="no-referrer"
-                  />
+                  {t.image ? (
+                    <img
+                      src={t.image}
+                      alt={t.author}
+                      className="user-avatar"
+                      referrerPolicy="no-referrer"
+                    />
+                  ) : (
+                    <div className="user-avatar" aria-label={`${t.author} avatar`}>
+                      {t.author.charAt(0)}
+                    </div>
+                  )}
                   <div className="user-info">
                     <div className="user-name">{t.author}</div>
                     <div className="user-role">{t.role}, {t.company}</div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { PageRoute, ProductId } from '../types';
 import { FaArrowRight as ArrowRight } from 'react-icons/fa6';
-import { Link } from '../lib/navigation';
+import Link from 'next/link';
 
 interface FooterProps {
   onNavigate?: (page: PageRoute, productId?: ProductId) => void;

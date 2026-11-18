@@ -1,9 +1,12 @@
+'use client';
+
 import React, { useState, useRef, useEffect } from 'react';
 import { PRODUCTS } from '../data/products';
 import { PageRoute, ProductId } from '../types';
 import { FaChevronDown as ChevronDown, FaBars as Menu, FaXmark as X, FaArrowRight as ArrowRight } from 'react-icons/fa6';
 import { motion, AnimatePresence } from 'motion/react';
-import { Link, useRouter, usePathname } from '../lib/navigation';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 interface NavbarProps {
   activePage?: PageRoute;
@@ -16,8 +19,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate: propOnNavigate,
   selectedProductId: propSelectedProductId
 }) => {
-  const router = useRouter();
-  const currentPath = usePathname();
+  const currentPath = usePathname() ?? '/';
 
   // Desktop dropdown state
   const [isProductsDropdownOpen, setIsProductsDropdownOpen] = useState(false);

@@ -1,8 +1,10 @@
+'use client';
+
 import React from 'react';
 import { SnowCanvas } from '../components/SnowCanvas';
 import { FaArrowRight as ArrowRight, FaMessage as MessageSquare } from 'react-icons/fa6';
 import { motion } from 'motion/react';
-import { Link } from '../lib/navigation';
+import Link from 'next/link';
 
 export default function HomePage() {
   return (
