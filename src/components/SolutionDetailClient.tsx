@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { PRODUCTS } from '../../../data/products';
-import { GALLERY_ITEMS } from '../../../data/gallery';
-import { LightboxModal } from '../../../components/LightboxModal';
-import { HOW_IT_WORKS_COMPONENTS } from '../../../components/How-it-works';
+import { PRODUCTS } from '../data/products';
+import { GALLERY_ITEMS } from '../data/gallery';
+import { LightboxModal } from './LightboxModal';
+import { HOW_IT_WORKS_COMPONENTS } from './How-it-works';
 import {
   FaUsers as Users,
   FaAward as Award,

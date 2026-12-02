@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import SolutionDetailClient from './SolutionDetailClient';
+import SolutionDetailClient from '../../../components/SolutionDetailClient';
 import { PRODUCTS } from '../../../data/products';
 
 interface SolutionPageProps {
