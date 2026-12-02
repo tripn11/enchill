@@ -1,7 +1,7 @@
 import { parsePriceListCsv, type PriceListCategory } from './price-list';
 
 export async function loadPriceList(): Promise<{ categories: PriceListCategory[]; error: string }> {
-  const csvUrl = process.env.prices;
+  const csvUrl = process.env.PRICES;
 
   if (!csvUrl) return { categories: [], error: 'The price list is not configured yet.' };
 
