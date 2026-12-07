@@ -2,6 +2,11 @@
 
 .price-page-wrapper { min-height: 70vh; padding: 4rem 1.25rem 6rem; }
 .price-page-container { max-width: 1120px; margin: 0 auto; }
+.price-loading { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; color: #64748b; }
+.price-loading p { margin: 0; }
+.price-loading-spinner { width: 2rem; height: 2rem; border: 3px solid #e2e8f0; border-top-color: #0284c7; border-radius: 50%; animation: price-loading-spin .8s linear infinite; }
+@keyframes price-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .price-loading-spinner { animation: none; } }
 .price-page-header { text-align: center; margin-bottom: 3rem; }
 .price-page-eyebrow, .price-detail-label, .price-result-category { color: #0284c7; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .price-page-header h1 { margin: .45rem 0 .75rem; font-size: clamp(2.5rem, 6vw, 4.5rem); color: #0f172a; }
